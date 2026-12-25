@@ -1,0 +1,430 @@
+/* ============================================================
+   Product detail / return / edit / trash modal styles.
+   ============================================================ */
+
+/* ========== Modal ========== */
+.modalOverlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:1000;
+}
+/* 確認ダイアログ（郵送返却の確認・編集/ゴミ箱の確認）は画面サイズに関係なく
+   常に中央。スマホ幅では .modalOverlay が詳細モーダル向けに上寄せ
+   （align-items:flex-start）になるため、2クラスで上書きして中央固定にする。 */
+.modalOverlay.confirmOverlay{align-items:center;justify-content:center;padding:16px;box-sizing:border-box;}
+.modal{
+  background:#fff;width:80%;max-width:900px;border-radius:10px;overflow:hidden;
+  box-shadow:0 4px 20px rgba(0,0,0,.15);position:relative;animation:fadeIn .25s ease;padding:8px;
+
+  /* 切り防止 */
+  max-height:90vh;
+  overflow-y:auto;
+
+  /* Step コンテンツが変更される時 スクロール位置初期化 */
+  scroll-behavior:smooth;
+
+  /* justify-content:center は不可：内容が max-height(90vh) を超えると
+     上下両方向にはみ出し、スクロールでは上端に到達できず切れて見える。
+     高さは auto なので flex-start でも短いモーダルの見た目は変わらない。 */
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-bottom:30px;
+}
+
+/* Product-detail modal: fixed header bar + scrollable body */
+/* Use .modal.detailModal for higher specificity (beats plain .modal in media queries) */
+.modal.detailModal{
+  padding:0;padding-bottom:0;
+  align-items:stretch;justify-content:flex-start;
+  overflow:hidden;
+}
+.modal.detailModal .modalHeaderBar{
+  position:sticky;top:0;z-index:100;
+  flex-shrink:0;
+  display:flex;align-items:center;justify-content:flex-end;
+  width:100%;height:48px;padding:0 14px;box-sizing:border-box;
+  background:#fff;border-bottom:1px solid #e5e5e5;
+  border-top-left-radius:10px;border-top-right-radius:10px;
+}
+.modal.detailModal .modalHeaderBar .closeButton{
+  position:relative;top:auto;right:auto;
+}
+.modal.detailModal .modalScrollBody{
+  flex:1 1 auto;overflow-y:auto;width:100%;
+  padding:8px 8px 30px;box-sizing:border-box;
+}
+
+.modalContent{display:flex;gap:0;}
+.closeButton{
+  position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;
+  background:rgba(255,255,255,.85);border:none;font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:1001;
+}
+.closeButton:hover{background:#fff;color:#d00;}
+
+.modalImageContainer{
+  width:40%;min-width:320px;display:flex;align-items:center;justify-content:center;gap:12px;background:#f9f9f9;padding:20px;
+  position:relative; /* anchor for the carousel arrows (side margins) */
+}
+.modalImageBox{
+  /* aspect-ratio 1/1 は読み込み前の既定。詳細モーダルでは写真の実寸に合わせて
+     インラインで上書きされる（幅は据え置き、3:4 の写真なら縦に伸びる）。 */
+  position:relative;width:100%;max-width:380px;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#f7f7f7;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);
+}
+.modalImage{position:absolute !important;inset:0 !important;object-fit:cover !important;}
+/* 詳細モーダルの写真は切らずに全体を表示。枠が写真の比率に追従するので通常は
+   余白なく枠いっぱいになり、比率確定前の一瞬だけ contain で保険をかける。
+   （返却モーダルの写真は cover で表示する） */
+.modal.detailModal .modalImage{object-fit:contain !important;}
+/* Carousel arrows sit in the container's side margins, BESIDE the photo.
+   Being position:absolute they are out of flow, so the photo box keeps the
+   exact same size with or without them (one-photo and two-photo items look
+   identical) — and at these offsets they don't cover the photo on the
+   standard layouts (the photo box is centered with side slack + padding). */
+.imageNavButton{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:1;
+  width:36px;height:36px;border-radius:50%;background:rgba(233,92,102,.9);border:none;color:#fff;font-size:16px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s ease;
+  padding:0;box-shadow:0 1px 4px rgba(0,0,0,.25);
+}
+.imageNavPrev{left:6px;}
+.imageNavNext{right:6px;}
+.imageNavButton:hover{background:#d94c58;}
+
+.modalDetails{flex:1;padding:24px;overflow-wrap:anywhere;word-break:break-word;white-space:normal;}
+.modalTitle{font-size:24px;font-weight:700;color:#333;margin-bottom:16px;text-align:left;}
+.modalInfo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;}
+.modalInfoItem{font-size:15px;color:#333;line-height:1.4;}
+.modalLabel{font-weight:700;color:#555;margin-right:6px;}
+
+.modalButtons{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap;}
+.modalButton{
+  padding:12px 16px;font-size:15px;border:none;border-radius:8px;background:#e95c66;color:#fff;cursor:pointer;transition:background .2s ease;
+  min-width:110px;text-align:center;
+}
+.modalButton:hover{background:#d94c58;}
+
+/* 詳細モーダルの操作ボタン: 返却処理（主・塗り）＋内容編集（副・白＋枠線）。
+   閉じるは右上の × に集約。ボタンは画面幅に合わせて可変：横は利用可能幅を
+   埋めつつ上限で頭打ち、パディング・文字サイズは clamp() で画面に追従。 */
+.detailButtons{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap;width:100%;}
+.detailButtons .modalButton{
+  /* 内容サイズ（幅いっぱいには広げない）。PC では大きめ。 */
+  flex:0 1 auto;min-width:150px;
+  padding:clamp(15px,3.4vw,20px) clamp(24px,6vw,40px);
+  font-size:clamp(15px,4vw,18px);
+  border-radius:12px;border:1px solid transparent;
+}
+.detailButtons .modalButtonSecondary{background:#fff;color:#e95c66;border-color:#e95c66;}
+.detailButtons .modalButtonSecondary:hover{background:#fdf2f4;}
+/* タブレット幅（600–1023px）だけ小さめに。PC（1024px〜）の大きさはそのまま。 */
+@media (min-width:600px) and (max-width:1023px){
+  .detailButtons .modalButton{
+    min-width:120px;
+    padding:12px 22px;
+    font-size:15px;
+    border-radius:10px;
+  }
+}
+
+/* 非モバイル: 詳細パネルは画像の高さに合わせて伸びるため、内容が上に寄り
+   ボタン下に大きな余白ができる。パネルを縦フレックスにして、ボタン（返却/ゴミ箱の
+   通知も同位置）に上下 auto マージンを与え、内容下の余白の“中央”に置く。
+   下パディングが下側だけ余白を増やして上下がズレるのを防ぐため、パネルの下
+   パディングは 0 にし、モーダル下端の余白はスクロール本体(.modalScrollBody)に委ねる。 */
+@media (min-width:600px){
+  .modal.detailModal .modalScrollBody .modalDetails{display:flex;flex-direction:column;padding-bottom:0;}
+  .detailButtons,
+  .alreadyReturned,
+  .trashedNotice{margin-top:auto;margin-bottom:auto;}
+}
+
+/* 縦長（3:4）写真の詳細モーダル：Large Tablet / iPad Pro 以上（1024px〜）では
+   写真枠が縦に伸びて余裕ができるので、文字サイズを全体的に一段階上げる。
+   （1:1 写真や 1023px 以下は基本サイズ） */
+@media (min-width:1024px){
+  .modal.detailModal.detailTallPhoto .modalTitle{font-size:26px;}
+  .modal.detailModal.detailTallPhoto .modalInfoItem{font-size:17px;}
+  .modal.detailModal.detailTallPhoto .alreadyReturned,
+  .modal.detailModal.detailTallPhoto .trashedNotice,
+  .modal.detailModal.detailTallPhoto .returnCompletedLabel{font-size:17px;}
+  .modal.detailModal.detailTallPhoto .detailButtons .modalButton{font-size:clamp(17px,4vw,20px);}
+}
+
+/* Returned / trashed notices shown inside the detail modal */
+.alreadyReturned{text-align:center;font-size:15px;color:green;font-weight:700;margin-top:24px;padding:4px 8px;}
+.trashedNotice{text-align:center;font-size:15px;color:#c62828;font-weight:700;margin-top:24px;padding:4px 8px;}
+.returnCompletedLabel{color:green;font-weight:700;margin-top:8px;}
+
+/* Additional Image Styles */
+.additionalImageContainer{
+  width:40%;min-width:320px;display:flex;align-items:center;justify-content:center;background:#fafafa;padding:12px 20px;border-top:1px solid #eee;
+}
+.additionalImageBox{
+  position:relative;width:100%;max-width:200px;aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);
+  border:2px solid #f85f73;
+}
+
+/* Edit modal form styles */
+.editForm{width:100%;max-width:740px;padding:8px 4px;display:flex;flex-direction:column;gap:12px;}
+.editField{display:flex;flex-direction:column;gap:6px;width:100%;}
+.editField label{font-size:13px;color:#444;font-weight:600;margin-left:4px}
+.editInput{padding:12px 14px;font-size:15px;border:1px solid #ddd;border-radius:8px;width:100%;box-sizing:border-box}
+.editRow{display:flex;gap:12px}
+.editRow .editField{flex:1}
+
+.returnModalImageBox{
+  position:relative;width:220px;height:220px;margin:10px auto 16px;border-radius:12px;overflow:hidden;background:#f7f7f7;
+}
+.returnModalText{text-align:center;padding-top:5px;}
+.confirmMessage{font-weight: bold;}
+
+/* 返却 step1 の氏名／返却日入力：検索バーと同じデザイン言語で統一。
+   ラベル（小さめ太字）＋値のカード、角丸、コーラルのフォーカスリング。 */
+.returnFields{
+  width:100%;max-width:400px;margin-top:16px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.returnField{
+  display:flex;flex-direction:column;gap:4px;
+  padding:10px 16px;
+  background:#faf6f7;border:1.5px solid #f1e2e5;border-radius:14px;
+  cursor:text;text-align:left;
+  transition:border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.returnField:focus-within{
+  border-color:#e95c66;background:#fff;
+  box-shadow:0 6px 18px rgba(233,92,102,.14);
+}
+.returnFieldLabel{
+  font-size:11.5px;font-weight:700;letter-spacing:.06em;color:#8a7d80;
+}
+.returnInput{
+  width:100%;border:none;background:transparent;outline:none;
+  padding:2px 0;font-size:15px;font-weight:600;color:#1a1a1a;font-family:inherit;
+}
+.returnInput::placeholder{color:#bcbcbc;font-weight:500;}
+
+/* 返却方法スイッチ（手渡し／郵送）: 2択セグメント。コーラルのつまみが選択側へ
+   スライドし、ラベルは選択側だけ白になる。フィールドカードの中に置く前提。 */
+.methodSwitch{
+  position:relative;display:grid;grid-template-columns:1fr 1fr;
+  width:100%;margin-top:4px;padding:3px;box-sizing:border-box;
+  background:#fff;border:1.5px solid #f1e2e5;border-radius:12px;
+  cursor:pointer;font-family:inherit;user-select:none;
+}
+.methodThumb{
+  position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);
+  background:#e95c66;border-radius:9px;
+  box-shadow:0 4px 12px rgba(233,92,102,.28);
+  transition:transform .22s cubic-bezier(.4,0,.2,1);
+}
+.methodOption{
+  position:relative;z-index:1;padding:9px 0;text-align:center;
+  font-size:14px;font-weight:600;color:#8a7d80;
+  transition:color .18s ease;
+}
+.methodOptionActive{color:#fff;}
+
+/* 返却日のカスタム日付ピッカー（単一日・日本語 年月日）。フィールドをトリガーにし、
+   カレンダーはインライン展開（モーダルのスクロールで切れないように）。 */
+.returnDateRoot{position:relative;width:100%;}
+.returnFieldButton{width:100%;cursor:pointer;font-family:inherit;text-align:left;}
+/* 内容編集モーダル内の拾得日：背景だけ他の入力欄（白）に合わせる。
+   （.returnField より後に定義して背景のみ上書き — UI 構造はそのまま） */
+.editDateTrigger{background:#fff;}
+.returnDatePlaceholder{color:#bcbcbc;font-weight:500;}
+/* カレンダーはモーダルのように前面に重ねて表示（fixed）。返却モーダルが
+   overflow スクロールで切れないよう、画面中央にオーバーレイ表示する。 */
+.rdcOverlay{position:fixed;inset:0;background:rgba(0,0,0,0.38);z-index:1290;}
+.rdcPanel{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1300;
+  width:min(340px,92vw);box-sizing:border-box;
+  background:#fff;border:1px solid #eee;border-radius:16px;
+  padding:16px;box-shadow:0 20px 50px rgba(0,0,0,0.28);
+}
+.rdcHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.rdcNav{
+  width:32px;height:32px;flex:none;border:none;border-radius:50%;
+  background:#faf6f7;color:#333;cursor:pointer;font-size:17px;line-height:1;
+  display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s;
+}
+.rdcNav:hover{background:#fdf2f4;color:#e95c66;}
+.rdcYm{display:flex;gap:4px;}
+.rdcYmBtn{
+  border:none;background:transparent;font:inherit;font-weight:700;font-size:15px;color:#333;
+  cursor:pointer;padding:5px 10px;border-radius:9px;transition:background .15s,color .15s;
+}
+.rdcYmBtn:hover{background:#fdf2f4;color:#e95c66;}
+.rdcGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+.rdcWeekday{text-align:center;font-size:11px;font-weight:700;color:#9a9a9a;padding:4px 0;}
+.rdcDayEmpty{aspect-ratio:1/1;}
+.rdcDay{
+  aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
+  border:none;background:transparent;border-radius:9px;cursor:pointer;
+  font-size:13px;font-weight:600;color:#333;transition:background .12s,color .12s;
+}
+.rdcDay:hover{background:#fdf2f4;color:#e95c66;}
+.rdcDaySelected,.rdcDaySelected:hover{background:#e95c66;color:#fff;}
+.rdcDayToday{box-shadow:inset 0 0 0 1.5px #e95c66;}
+.rdcYmGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.rdcYmItem{
+  padding:9px 4px;border:none;background:#faf6f7;border-radius:9px;cursor:pointer;
+  font:inherit;font-size:13px;font-weight:600;color:#333;transition:background .12s,color .12s;
+}
+.rdcYmItem:hover{background:#fdf2f4;color:#e95c66;}
+.rdcYmItemActive,.rdcYmItemActive:hover{background:#e95c66;color:#fff;}
+.rdcActions{display:flex;justify-content:flex-end;margin-top:8px;}
+.rdcBack{
+  border:none;background:transparent;font:inherit;font-size:13px;font-weight:600;
+  color:#888;cursor:pointer;padding:6px 10px;border-radius:8px;
+}
+.rdcBack:hover{color:#e95c66;background:#fdf2f4;}
+
+/* Return-flow modal — narrower and height-stable across steps, so moving
+   between steps doesn't visually resize the modal. */
+.modal.returnModal{
+  width:92%;
+  max-width:460px;
+  min-height:580px;
+  /* 返却方法スイッチまで一画面に収まるよう高めに取る（step1 は本体スクロール） */
+  max-height:94vh;
+  justify-content:flex-start;
+  padding:44px 18px 22px;
+  box-sizing:border-box;
+  overflow-y:auto;
+}
+/* 返却 step1 のみ：閉じるボタンのバーを上に固定し、その下だけをスクロール
+   させる（.modal.detailModal と同じ構造）。3クラスで .modal.returnModal の
+   padding / overflow（メディアクエリ内も含む）を上書きする。 */
+.modal.returnModal.returnModalScroll{padding:0;overflow:hidden;}
+.returnHeaderBar{
+  flex-shrink:0;position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:flex-end;
+  width:100%;height:48px;padding:0 14px;box-sizing:border-box;
+  background:#fff;border-bottom:1px solid #e5e5e5;
+  border-top-left-radius:10px;border-top-right-radius:10px;
+}
+.returnHeaderBar .closeButton{position:relative;top:auto;right:auto;}
+.returnScrollBody{
+  flex:1 1 auto;min-height:0;overflow-y:auto;width:100%;
+  /* 下パディングはスクロールヒント（▼）が最後の要素に重ならない分を確保 */
+  padding:8px 18px 40px;box-sizing:border-box;
+  display:flex;flex-direction:column;align-items:center;
+}
+/* スクロールヒント：本文下端の白フェード＋▼バッジ。スクロール余地がある
+   ときだけ表示し、最下部まで送ると消える。フェードは主に下パディング部分に
+   かかるので、最後の要素（返却方法）はほぼ隠れない。 */
+.scrollHint{
+  position:absolute;left:0;right:0;bottom:0;height:48px;
+  pointer-events:none;
+  background:linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,.92) 55%, #fff 100%);
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;
+  opacity:1;transition:opacity .2s ease;
+  border-bottom-left-radius:10px;border-bottom-right-radius:10px;
+}
+.scrollHintHidden{opacity:0;}
+.scrollHintBtn{
+  pointer-events:auto;
+  width:30px;height:30px;border-radius:50%;padding:0;
+  border:1.5px solid #f1e2e5;background:#fff;color:#e95c66;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:0 4px 12px rgba(233,92,102,.18);
+  animation:scrollHintBob 1.6s ease-in-out infinite;
+}
+.scrollHintHidden .scrollHintBtn{pointer-events:none;}
+@keyframes scrollHintBob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+/* スクロール本体の中では step 本体を「内容の高さ以上」に固定（縮ませない）。
+   既定の flex:1（basis 0）＋ min-height 固定のままだと、内容が本体より高い
+   ときに本体が伸びず、justify-content:center で上下へはみ出して写真の上端が
+   切れ、スクロールでも届かなくなる。basis auto ＋ shrink 0 で内容分を確保し、
+   足りないときだけ伸びて中央寄せが効く。 */
+.returnModalScroll .returnScrollBody .returnStepBody{flex:1 0 auto;}
+
+.returnStepBody{
+  width:100%;
+  flex:1;
+  min-height:440px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  gap:4px;
+}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.modalDetails,.modalInfoItem{
+  writing-mode:horizontal-tb;overflow-wrap:anywhere;word-break:break-word;
+}
+
+/* 署名領域 */
+.signatureWrapper{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:visible;
+  margin-top:10px;
+}
+.signatureCanvas{
+  width:90%;
+  max-width:500px;
+  height:180px;
+  border:2px dashed #aaa;
+  border-radius:8px;
+  background:#fff;
+  box-shadow:0 2px 6px rgba(0,0,0,0.08);
+  cursor:crosshair;
+}
+
+/* ========== Phone (<=599px) ========== */
+@media (max-width:599px){
+  .modalOverlay{align-items:flex-start;justify-content:center;padding:20px 0;}
+  /* Return overlay — vertically centered on phone */
+  .modalOverlay.returnOverlay{align-items:center;padding:16px 0;}
+  .modal{width:92%;max-width:560px;max-height:85vh;min-height:auto;overflow-y:auto;padding:50px 8px 30px;box-sizing:border-box;justify-content:flex-start !important;}
+  .modal.detailModal{padding:0;overflow:hidden;}
+  .modal.returnModal{
+    width:94%;
+    max-width:400px;
+    min-height:540px;
+    max-height:92vh;
+    padding:40px 14px 18px;
+    justify-content:flex-start !important;
+  }
+  .returnStepBody{min-height:420px;}
+  .returnScrollBody{padding:6px 14px 36px;}
+  .returnModalImageBox{width:170px;height:170px;margin:4px auto 10px;}
+  .returnModalText{font-size:14px;padding-top:3px;}
+  .signatureCanvas{width:100%;max-width:100%;height:150px;}
+  .modal.detailModal .modalScrollBody{padding:8px 8px 30px;}
+  .modalContent{flex-direction:column;align-items:center;gap:8px;margin-top:0;}
+  .modalImageContainer{width:100%;min-width:0;padding:10px 10px;justify-content:center;}
+  .modalImageBox{max-width:280px;aspect-ratio:1/1;}
+  .additionalImageContainer{width:100%;min-width:0;padding:8px 10px;}
+  .additionalImageBox{max-width:160px;}
+  .modalDetails{padding:14px 10px;}
+  .modalTitle{text-align:center;font-size:20px;}
+  .modalInfo{grid-template-columns:1fr;}
+}
+
+/* ========== Small Tablet (600–1023px) ========== */
+@media (min-width:600px) and (max-width:1023px){
+  .modal{width:90%;max-width:980px;}
+  .modal.returnModal{width:72%;max-width:480px;min-height:600px;}
+  .modalImageContainer{width:42%;min-width:300px;padding:18px;}
+  .modalImageBox{max-width:320px;}
+  .additionalImageContainer{width:42%;min-width:300px;padding:14px 18px;}
+  .additionalImageBox{max-width:180px;}
+  .modalDetails{padding:20px;}
+  .modalTitle{font-size:22px;}
+  .modalInfo{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+
+/* ========== Large Tablet / iPad Pro (1024–1365px) ========== */
+@media (min-width:1024px) and (max-width:1365px){
+  .modal{width:86%;max-width:1100px;}
+  .modal.returnModal{width:50%;max-width:500px;min-height:620px;}
+  .modalImageContainer{width:40%;min-width:340px;}
+  .modalImageBox{max-width:360px;}
+  .modalInfo{grid-template-columns:repeat(2,minmax(0,1fr));}
+}

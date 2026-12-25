@@ -1,0 +1,279 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: rpFade 0.2s ease;
+}
+
+@keyframes rpFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  width: 100%;
+  max-width: 480px;
+  max-height: 86vh;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: rpSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes rpSlide {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 22px 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+
+.closeBtn {
+  border: none;
+  background: transparent;
+  font-size: 26px;
+  line-height: 1;
+  color: #999;
+  cursor: pointer;
+  padding: 0 4px;
+  transition: color 0.15s ease;
+}
+.closeBtn:hover { color: #555; }
+
+.hint {
+  font-size: 12.5px;
+  color: #888;
+  margin: 14px 22px 0;
+  line-height: 1.5;
+}
+
+.error {
+  margin: 14px 22px 0;
+  padding: 10px 12px;
+  background: #fff5f5;
+  border: 1px solid #fc8181;
+  color: #c53030;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* ===== List ===== */
+.list {
+  padding: 14px 22px 4px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.empty {
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+  padding: 32px 0;
+}
+
+.card {
+  display: flex;
+  gap: 10px;
+  border: 1px solid #ececec;
+  border-radius: 12px;
+  padding: 14px 14px 12px;
+  background: #fff;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.cardActive {
+  border-color: #f4a8bc;
+  background: #fff5f8;
+}
+
+.cardMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.cardName {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 5px;
+  word-break: break-all;
+}
+
+.badge {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: #c2547a;
+  background: #ffe3ec;
+  border-radius: 10px;
+  padding: 2px 9px;
+}
+
+.cardRow {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 2px;
+  word-break: break-all;
+}
+
+.cardRowSub {
+  font-size: 12px;
+  color: #999;
+  word-break: break-all;
+}
+
+.cardActions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+  justify-content: center;
+}
+
+.useBtn,
+.editBtn,
+.deleteBtn {
+  border: 1px solid #e0e0e0;
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.useBtn {
+  border-color: #f4a8bc;
+  color: #c2547a;
+  background: #fff5f8;
+}
+.useBtn:hover { background: #ffe3ec; }
+
+.editBtn { color: #555; }
+.editBtn:hover { background: #f7f7f7; }
+
+.deleteBtn { color: #d05a6e; }
+.deleteBtn:hover { background: #fff5f5; border-color: #fcb6c0; }
+.deleteBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.addBtn {
+  margin: 8px 22px 22px;
+  padding: 13px;
+  border: 1.5px dashed #f4a8bc;
+  border-radius: 12px;
+  background: #fff;
+  color: #c2547a;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.addBtn:hover { background: #fff5f8; }
+
+/* ===== Form ===== */
+.form {
+  padding: 18px 22px 22px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+}
+
+.input {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #333;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.input:focus {
+  outline: none;
+  border-color: #e95c66;
+  box-shadow: 0 0 0 3px rgba(233, 92, 102, 0.12);
+}
+.input::placeholder { color: #bbb; }
+
+.fieldHint {
+  font-size: 12px;
+  color: #999;
+}
+
+.formActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.cancelBtn,
+.saveBtn {
+  flex: 1;
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cancelBtn {
+  border: 1px solid #e0e0e0;
+  background: #fff;
+  color: #666;
+}
+.cancelBtn:hover { background: #f7f7f7; }
+.cancelBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.saveBtn {
+  border: none;
+  background: #e95c66;
+  color: #fff;
+}
+.saveBtn:hover { background: #d94c58; }
+.saveBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+@media (max-width: 599px) {
+  .modal { max-width: 100%; max-height: 90vh; }
+  .cardActions { flex-direction: row; }
+}

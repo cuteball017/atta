@@ -1,0 +1,150 @@
+/* ---- minimal reset ---- */
+html,
+body,
+div,
+span,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+img,
+strong,
+b,
+i,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+button,
+input,
+textarea,
+select,
+header,
+footer,
+main,
+nav,
+section,
+article {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+/* ---- design tokens ---- */
+:root {
+  --color-primary: #f2506e;
+  --color-primary-deep: #d63a5a;
+  --color-tint: #ffe3e9;
+  --color-tint-light: #fff1f4;
+  --color-bg: #fff8f9;
+  --color-white: #ffffff;
+  --color-ink: #2a2126;
+  --color-muted: #a99aa0;
+  --color-line: #f2e0e5;
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 10px 30px rgba(214, 58, 90, 0.08);
+  --shadow-card: 0 6px 20px rgba(214, 58, 90, 0.06);
+
+  --app-max-width: 480px;
+  /* Fixed tab-bar height (content box, excludes safe-area). Pinned so pages
+     can compute an exact, symmetric gap above the bar. */
+  --nav-height: 78px;
+
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  /* No `-webkit-font-smoothing: antialiased` — it thins glyph strokes on Apple
+     devices. Default rendering keeps text at full weight so it reads bold. */
+  text-rendering: optimizeLegibility;
+  /* Multilingual sans-serif stack (ja / ko / en / zh). The OS UI fonts listed
+     here carry proper CJK glyphs AND bold weights. "Yu Gothic" is intentionally
+     omitted — it renders Japanese too thin on Windows; Meiryo is used instead. */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo,
+    "Apple SD Gothic Neo", "Malgun Gothic", "PingFang SC",
+    "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans", sans-serif;
+}
+
+/* Japanese & Chinese: use each script's purpose-built Noto Sans (loaded in
+   layout) and a Medium (500) base so CJK reads a touch bolder. Headings keep
+   their own heavier weight (700/800) via their classes. */
+body:lang(ja) {
+  font-family: var(--font-jp), "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+    Meiryo, sans-serif;
+  font-weight: 500;
+}
+body:lang(zh) {
+  font-family: var(--font-sc), "PingFang SC", "Microsoft YaHei",
+    "Noto Sans CJK SC", sans-serif;
+  font-weight: 500;
+}
+
+/* Mobile-first: center the app column on wider screens. */
+#appRoot {
+  width: 100%;
+  max-width: var(--app-max-width);
+  margin: 0 auto;
+  /* vh first as the fallback: old WebViews (< Chromium 108) don't know dvh
+     and would otherwise drop the rule entirely; new browsers take the later
+     dvh line, so nothing changes for them. */
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  background-color: var(--color-bg);
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  font-family: inherit;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: var(--color-ink);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

@@ -1,0 +1,638 @@
+.container {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background-color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.formSection {
+  background-color: white;
+  border-radius: 12px;
+  padding: 40px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #333;
+  text-align: center;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #666;
+  text-align: center;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #e95c66;
+  padding-bottom: 15px;
+}
+
+.formGroup {
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.input {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #e95c66;
+  box-shadow: 0 0 5px rgba(233, 92, 102, 0.3);
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 15px;
+  margin-top: 40px;
+}
+
+.generateBtn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 14px;
+  background-color: #e95c66;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s;
+}
+
+.generateBtn:hover {
+  background-color: #d94c58;
+  transform: translateY(-2px);
+}
+
+.generateBtn:active {
+  transform: translateY(0);
+}
+
+.cancelBtn {
+  flex: 1;
+  padding: 14px;
+  background-color: #e0e0e0;
+  color: #333;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.cancelBtn:hover {
+  background-color: #d0d0d0;
+}
+
+/* 読み込み中の画面 */
+.loadingContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.loadingWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 12px;
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #e95c66;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loadingText {
+  font-size: 16px;
+  color: #666;
+  font-weight: 500;
+}
+
+/* PDF プレビュー — 画面全体を覆う固定オーバーレイ（ヘッダー/ナビの上）。
+   枠は動かず、中の PDF 領域（.previewIframe）だけがスクロールする。 */
+.previewSection {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  height: 100dvh;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.iframeWrapper {
+  margin-bottom: 30px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.downloadBtn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 14px;
+  background-color: #e95c66;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.downloadBtn:hover {
+  background-color: #d94c58;
+}
+
+.homeBtn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 14px;
+  background-color: #e0e0e0;
+  color: #333;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.homeBtn:hover {
+  background-color: #d0d0d0;
+}
+
+.editBtn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 14px;
+  background-color: #6c8ebf;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.editBtn:hover {
+  background-color: #5a7aa8;
+}
+
+/* Hint bar shown above the PDF while in inline-edit mode */
+.editHint {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  background: #fff7e6;
+  border-bottom: 1px solid #ffe0a3;
+  color: #8a6d3b;
+  font-size: 12px;
+}
+
+.editHint span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #e95c66;
+  color: #fff;
+  font-weight: bold;
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+/* Floating summary (preview only, desktop only) — management-no range + the
+   list of rights-claim(有権) items. Floats over the top-left of the gray area;
+   hidden on tablet/phone where there isn't room. */
+.claimSummary {
+  position: absolute;
+  top: 92px;
+  left: 18px;
+  z-index: 6;
+  width: 248px;
+  max-height: 44vh;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.97);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid #f3cdd6;
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 12px 32px rgba(233, 92, 102, 0.18), 0 2px 8px rgba(0, 0, 0, 0.06);
+  font-size: 12px;
+  line-height: 1.5;
+  color: #333;
+}
+/* In edit mode the yellow hint bar sits below the header, so drop lower. */
+.claimSummaryEditing {
+  top: 136px;
+}
+/* Desktop only — hide on tablet/phone. */
+@media (max-width: 1023px) {
+  .claimSummary {
+    display: none;
+  }
+}
+.claimSummarySection {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.claimSummaryLabel {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #c2547a;
+}
+.claimSummaryRange {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1a1a1a;
+  font-variant-numeric: tabular-nums;
+}
+.claimSummaryTilde {
+  color: #c2547a;
+  margin: 0 5px;
+  font-weight: 600;
+}
+.claimSummaryDivider {
+  height: 1px;
+  background: linear-gradient(to right, #f3cdd6, rgba(243, 205, 214, 0));
+  margin: 11px 0;
+}
+.claimChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.claimChip {
+  font-size: 11px;
+  font-weight: 600;
+  color: #c2547a;
+  background: #fff0f3;
+  border: 1px solid #f4d2da;
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.claimEmpty {
+  font-size: 12px;
+  color: #aaa;
+}
+
+/* The 番号 cell of rights-claim items is tinted grey ON SCREEN only — scoped to
+   the preview area. The downloaded PDF is rendered from an off-screen clone that
+   is NOT inside .previewIframe, so this rule never applies to it → stays white. */
+.previewIframe :global(.rights-claim-num) {
+  background-color: #f0f0f0 !important;
+}
+
+.previewHeader {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: #fff;
+}
+
+.previewHeader h2 {
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+  margin: 0;
+}
+
+.previewButtonGroup {
+  display: flex;
+  gap: 15px;
+}
+
+.previewButtonGroup button {
+  /* アイコン＋ラベルを水平中央に揃える（アイコンは縮ませない） */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 24px;
+  border-radius: 6px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.previewIframe {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: auto;
+  background-color: #d0d0d0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Zoom wrapper: reserves the *scaled* size (its px size is set in JS to the
+   PDF's natural size × zoom) so the gray area scrolls correctly. We scale with
+   transform (not CSS zoom) because zoom breaks the caret in contentEditable. */
+.zoomWrap {
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+.zoomWrap > :global(.pdf-root) {
+  width: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  background: transparent;
+}
+
+.zoomWrap :global(.page) {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Floating zoom controls on the right of the gray preview area. Lives inside
+   the fixed .previewSection (position: absolute) so it stays put while the PDF
+   scrolls underneath. */
+.zoomControls {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #e0e0e0;
+  border-radius: 26px;
+  padding: 10px 7px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+  z-index: 5;
+}
+
+.zoomControls button {
+  width: 38px;
+  height: 38px;
+  border: none;
+  background: #e95c66;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: background-color 0.2s;
+}
+
+.zoomControls button:hover {
+  background: #d94c58;
+}
+
+.zoomLabel {
+  font-size: 11px;
+  font-weight: bold;
+  color: #555;
+  min-width: 36px;
+  text-align: center;
+}
+
+.zoomControls .zoomFit {
+  background: #ececec;
+  color: #555;
+  font-size: 16px;
+}
+
+.zoomControls .zoomFit:hover {
+  background: #ddd;
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 16px 10px;
+  }
+
+  .formSection {
+    padding: 20px;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .buttonGroup {
+    flex-direction: column;
+  }
+
+  .generateBtn,
+  .cancelBtn,
+  .downloadBtn,
+  .homeBtn {
+    width: 100%;
+  }
+
+  /* Preview: compact single-row toolbar so the PDF area fills the screen */
+  .previewHeader {
+    padding: 8px 10px;
+  }
+
+  .previewHeader h2 {
+    display: none;
+  }
+
+  .previewButtonGroup {
+    flex-direction: row;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .previewButtonGroup button {
+    flex: 1;
+    width: auto;
+    padding: 10px 4px;
+    font-size: 12px;
+  }
+
+  .previewIframe {
+    padding: 10px;
+  }
+
+  .zoomControls {
+    right: 10px;
+    padding: 8px 6px;
+    gap: 6px;
+  }
+
+  .zoomControls button {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .formSection {
+    max-width: 600px;
+  }
+}
+
+/* Extra-large desktop tier — only kicks in ABOVE 16" laptops (whose logical
+   width tops out around 1728px), i.e. large external monitors. 16" and smaller
+   keep the existing size. A roomier card with proportionally larger content. */
+@media (min-width: 1800px) {
+  .formSection {
+    max-width: 720px;
+    padding: 48px 56px;
+  }
+  .title {
+    font-size: 28px;
+  }
+  .subtitle {
+    font-size: 16px;
+    padding-bottom: 18px;
+  }
+  .label {
+    font-size: 15px;
+  }
+  .input {
+    padding: 14px;
+    font-size: 16px;
+  }
+  .formGroup {
+    margin-bottom: 28px;
+  }
+  .buttonGroup {
+    margin-top: 48px;
+  }
+  .generateBtn,
+  .cancelBtn {
+    padding: 16px;
+    font-size: 16px;
+  }
+  /* Category chips are inline-styled in the TSX, so !important is needed for
+     the size bump. Scoped to labels nested in a div so the plain field labels
+     (direct children of .formGroup) are untouched. */
+  .formGroup > div > label {
+    font-size: 15px !important;
+    padding: 8px 14px !important;
+    border-radius: 18px !important;
+    gap: 8px !important;
+  }
+  .formGroup > div > label input[type="checkbox"] {
+    width: 16px !important;
+    height: 16px !important;
+  }
+  /* 全て選択 / 全て解除 toggle */
+  .formGroup button {
+    font-size: 13px !important;
+  }
+}
+
+.subTitle {
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  color: #333;
+  border-left: 4px solid #e95c66;
+  padding-left: 12px;
+}
+
+.productInputGroup {
+  background-color: #f9f9f9;
+  border: 1px solid #eeeeee;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+
+.productInputGroup h4 {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #e95c66;
+}
+
+/* ボタン内アイコン: 文字と同じ色を継承し、幅は固定（潰れない） */
+.previewButtonGroup button svg,
+.generateBtn svg,
+.downloadBtn svg,
+.homeBtn svg,
+.editBtn svg {
+  flex-shrink: 0;
+}

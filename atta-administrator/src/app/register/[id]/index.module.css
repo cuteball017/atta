@@ -1,0 +1,324 @@
+/* .===============================
+. レイアウト（共通）
+.=============================== */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  width: 100%;
+  row-gap: 16px;
+  padding-top: 32px;
+  box-sizing: border-box;
+}
+
+.loadingWrap {
+  min-height: fit-content;
+  width: 100%;
+  padding-top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 12px;
+  box-sizing: border-box;
+}
+
+/* ===============================
+   画像
+   =============================== */
+.imgWrapper {
+  width: min(240px, 90vw);
+  height: auto;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.inputContainer {
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+}
+
+.inputBox {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.inputBox label {
+  width: 80px;
+  text-align: left;
+  margin-right: 10px;
+  font-weight: 600;
+  color: #333;
+}
+
+.inputBox input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.inputBox input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+  outline: none;
+}
+
+.selectBox {
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: white;
+  cursor: pointer;
+}
+
+/* ===============================
+   ボタン
+   =============================== */
+.button {
+  padding: 10px 20px;
+  border: 1px solid #f85f73;
+  border-radius: 5px;
+  background-color: #f85f73;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.button:hover {
+  background-color: #d94c58;
+  border-color: #d94c58;
+  box-shadow: 0 0 5px rgba(217, 76, 88, 0.5);
+}
+
+.button:focus {
+  outline: none;
+  box-shadow: 0 0 5px rgba(248, 95, 115, 0.5);
+}
+
+/* ===============================
+   状態/ローディング/エラー
+   =============================== */
+.status {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 10px;
+  font-size: 14px;
+  color: #333;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #f7f7f7;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04) inset;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #c7c7c7;
+  border-top-color: #007bff;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.errorBanner {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background: #ffe8ea;
+  color: #a50018;
+  border-bottom: 1px solid #f0b7bf;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 12px;
+  z-index: 10;
+  text-align: center;
+}
+
+.inlineError {
+  width: min(720px, 92vw);
+  background: #fff4f5;
+  color: #7a0010;
+  border: 1px solid #f0b7bf;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.retryButton,
+.retryButtonDark {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.retryButton {
+  border: 1px solid #a50018;
+  background: #a50018;
+  color: #fff;
+}
+.retryButton:hover {
+  opacity: 0.9;
+}
+
+.retryButtonDark {
+  border: 1px solid #7a0010;
+  background: #7a0010;
+  color: #fff;
+}
+.retryButtonDark:hover {
+  opacity: 0.9;
+}
+
+/* ===============================
+   分析要約
+   =============================== */
+.analysisBox {
+  width: min(720px, 92vw);
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.analysisTitle {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #444;
+}
+
+.analysisList {
+  margin: 0;
+  padding-left: 18px;
+  color: #333;
+  line-height: 1.8;
+}
+
+/* ===============================
+   追加写真セクション
+   =============================== */
+.additionalImagesSection {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+  width: 100%;
+}
+
+.additionalImagesHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.additionalImagesHeader label {
+  font-weight: 600;
+  color: #333;
+}
+
+.addImageButton {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #f85f73;
+  color: white;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s, box-shadow 0.3s;
+  flex-shrink: 0;
+}
+
+.addImageButton:hover {
+  background-color: #d94c58;
+  box-shadow: 0 2px 8px rgba(217, 76, 88, 0.3);
+}
+
+.addImageButton:active {
+  transform: scale(0.95);
+}
+
+.additionalImageWrapper {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.additionalImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.deleteImageButton {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s;
+}
+
+.deleteImageButton:hover {
+  background-color: rgba(0, 0, 0, 0.85);
+}
+
+/* ===============================
+   カメラモーダル
+   =============================== */
+.cameraModalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

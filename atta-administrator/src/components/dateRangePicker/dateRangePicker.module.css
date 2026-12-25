@@ -1,0 +1,310 @@
+/* Date-range calendar (期間) for the list filter, styled like the one on the
+   home page: the trigger sits inside the filter pill and the panel anchors to
+   that segment. */
+
+/* display:contents → the trigger participates in the parent pill segment's
+   flex layout, and the panel anchors to the parent .filterSeg (position:relative). */
+.root {
+  display: contents;
+}
+
+/* Trigger — matches the list pill's segment look (small label + value). */
+.trigger {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+.triggerLabel {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #c2547a;
+}
+.triggerValue {
+  max-width: 100%;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+.triggerPlaceholder {
+  color: #b8b8b8;
+  font-weight: 500;
+}
+
+/* ───────── Dropdown panel ───────── */
+.panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  left: auto;
+  width: min(860px, calc(100vw - 28px));
+  z-index: 80;
+  background: #fff;
+  border-radius: 18px;
+  padding: 24px;
+  box-sizing: border-box;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.14), 0 4px 12px rgba(0, 0, 0, 0.06);
+  max-height: 72vh;
+  overflow-y: auto;
+  animation: panelFade 0.16s ease-out;
+  scroll-margin-top: 16px;
+  scroll-margin-bottom: 24px;
+}
+
+@keyframes panelFade {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.panelTitle {
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #444;
+}
+
+.panelActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.applyButton {
+  padding: 11px 32px;
+  background: #e95c66;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.applyButton:hover {
+  background: #d94c58;
+}
+
+.clearButton {
+  padding: 11px 18px;
+  background: transparent;
+  color: #888;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.clearButton:hover {
+  color: #e95c66;
+  background: #fdf2f4;
+}
+
+/* ───────── Calendar ───────── */
+.calendarWrap {
+  position: relative;
+  display: flex;
+  gap: 36px;
+  justify-content: center;
+  padding: 0 40px;
+}
+
+.calMonth {
+  flex: 1 1 0;
+  max-width: 340px;
+  min-width: 0;
+}
+
+.calHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 34px;
+  margin-bottom: 10px;
+}
+
+.calYmBtn {
+  font-size: 15px;
+  font-weight: 700;
+  color: #333;
+  background: transparent;
+  border: none;
+  padding: 3px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.calYmBtn:hover {
+  background: #fdf2f4;
+  color: #e95c66;
+}
+
+.ymGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 4px;
+}
+
+.ymItem {
+  padding: 12px 6px;
+  background: #fff;
+  border: 1.5px solid #e2e2e2;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.ymItem:hover {
+  border-color: #e95c66;
+  color: #e95c66;
+}
+.ymItemActive {
+  background: #e95c66;
+  border-color: #e95c66;
+  color: #fff;
+}
+.ymItemActive:hover {
+  color: #fff;
+}
+
+.calNav {
+  position: absolute;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 50%;
+  color: #666;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.calNav:hover {
+  border-color: #e95c66;
+  color: #e95c66;
+}
+.calNavPrev { left: 0; }
+.calNavNext { right: 0; }
+
+.calGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.calWeekday {
+  padding: 6px 0;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #999;
+}
+
+.calDay {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+.calDay:hover {
+  background: #fde4e8;
+}
+
+.calDayEmpty {
+  aspect-ratio: 1 / 1;
+}
+
+.calDayInRange {
+  background: #fceef0;
+  border-radius: 0;
+}
+
+.calDaySelected {
+  background: #e95c66;
+  color: #fff;
+  font-weight: 700;
+}
+.calDaySelected:hover {
+  background: #d94c58;
+}
+
+.calDayToday {
+  box-shadow: inset 0 0 0 1.6px rgba(233, 92, 102, 0.55);
+  font-weight: 700;
+}
+
+.calHint {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #999;
+}
+
+/* ───────── Tablet & iPad Pro ─────────
+   Stays ATTACHED below the input like PC (position:absolute from the base rule),
+   but centered under it. BOTH months are kept (shrunk to fit) so iPad Pro shows
+   two months. Only wide desktops (≥1200px) keep the right-anchored 860px panel. */
+@media (max-width: 1199px) {
+  .panel {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(560px, calc(100vw - 24px));
+    padding: 18px 16px;
+    animation: none;
+  }
+  .calendarWrap {
+    gap: 16px;
+    padding: 0 34px;
+  }
+  .calMonth {
+    max-width: 100%;
+  }
+}
+
+/* ───────── Phones: single month (no room for two) ───────── */
+@media (max-width: 767px) {
+  .panel {
+    width: min(380px, calc(100vw - 24px));
+    padding: 18px 14px;
+  }
+  .calendarWrap {
+    gap: 0;
+    padding: 0 38px;
+  }
+  .calMonthSecond {
+    display: none;
+  }
+}

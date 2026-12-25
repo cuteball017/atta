@@ -1,0 +1,177 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  row-gap: 20px;
+  box-sizing: border-box;
+}
+
+.inputContainer {
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 10px;
+  /* limit inner width so content stays centered on tablet/desktop */
+  max-width: 760px;
+  width: calc(100% - 40px);
+  margin: 0 auto;
+}
+
+.inputBox {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.inputBox label {
+  width: 80px; /* ラベルの固定幅を設定 */
+  text-align: left;
+  margin-right: 10px; /* ラベルと入力フィールドの間にスペースを追加 */
+}
+
+.inputBox input {
+  flex: 1; /* 入力フィールドが残りのスペースを占めるように設定 */
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.inputBox input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+  outline: none;
+}
+
+.button {
+  padding: 10px 20px;
+  border: 1px solid #f85f73; /* ブランド色（コーラルレッド）のボーダー */
+  border-radius: 5px;
+  background-color: #f85f73; /* ブランド色（コーラルレッド）の背景 */
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.button:hover {
+  background-color: #d94c58; /* 濃い赤系の背景（モーダルのボタンと同色） */
+  border-color: #d94c58;
+  box-shadow: 0 0 5px rgba(217, 76, 88, 0.5);
+}
+
+.button:disabled,
+.secondaryButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.button:disabled:hover,
+.secondaryButton:disabled:hover {
+  /* Cancel hover effect while disabled */
+  background-color: inherit;
+  border-color: inherit;
+  color: inherit;
+  box-shadow: none;
+}
+
+.button:focus {
+  outline: none;
+  box-shadow: 0 0 5px rgba(248, 95, 115, 0.5); /* ブランド色のシャドウ */
+}
+
+.selectBox {
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: white;
+  cursor: pointer;
+}
+
+/* ───────── 登録方法の選択画面 ───────── */
+
+.choiceContainer {
+  min-height: 100vh;
+  width: 100%;
+  display:flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.choiceCard {
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px 28px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+  width: calc(100% - 32px);
+  max-width: 440px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.choiceTitle {
+  margin: 0 0 22px;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.choiceButtons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.choiceButtons > .button,
+.choiceButtons > .secondaryButton {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+@media (max-width: 380px) {
+  .choiceButtons {
+    flex-direction: column;
+  }
+  .choiceButtons > .button,
+  .choiceButtons > .secondaryButton {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+}
+
+/* 補助ボタン（アウトライン） */
+.secondaryButton {
+  padding: 10px 20px;
+  border: 1px solid #f85f73;
+  border-radius: 5px;
+  background-color: #fff;
+  color: #d94c58;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s, box-shadow 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.secondaryButton:hover {
+  background-color: #ffe8ea;
+  border-color: #d94c58;
+  color: #d94c58;
+  box-shadow: 0 0 5px rgba(217, 76, 88, 0.25);
+}
+
+.actionsRow {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.centeredSmall {
+  text-align: center;
+  margin-top: 12px;
+}

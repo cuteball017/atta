@@ -1,0 +1,44 @@
+.navBar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--app-max-width);
+  /* --nav-height is the DESIGN height; the bar may grow beyond it (device
+     font scaling). navBar.tsx measures the real height into --nav-actual so
+     pages always reserve the exact gap. */
+  min-height: calc(var(--nav-height) + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+  background: var(--color-white);
+  border-top: 1px solid var(--color-line);
+  z-index: 50;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 24px;
+  color: var(--color-muted);
+  transition: color 0.15s ease;
+}
+
+.tab.active {
+  color: var(--color-primary);
+}
+
+.icon {
+  width: 26px;
+  height: 26px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+}

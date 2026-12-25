@@ -1,0 +1,43 @@
+{
+  "name": "atta-administrator",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@supabase/ssr": "^0.10.3",
+    "@supabase/supabase-js": "^2.45.1",
+    "cookies": "^0.9.1",
+    "dotenv": "^16.4.5",
+    "html2pdf.js": "^0.14.0",
+    "next": "^15.5.31",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-signature-canvas": "^1.1.0-alpha.2",
+    "react-webcam": "^7.2.0",
+    "sharp": "^0.35.3",
+    "swr": "^2.4.2",
+    "uuid": "^10.0.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@types/uuid": "^10.0.0",
+    "eslint": "^8",
+    "eslint-config-next": "^15.5.31",
+    "exceljs": "^4.4.0",
+    "postcss": "^8",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5"
+  }
+}

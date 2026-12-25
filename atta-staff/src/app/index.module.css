@@ -1,0 +1,396 @@
+/* Home screen with a height-adaptive TAIL.
+   Everything from the app bar down to the two register buttons keeps a fixed
+   size and is protected from flex squashing (flex-shrink: 0).
+   Only the sections BELOW the buttons adapt to the viewport height:
+     ≥ 980px  : full how-to (3 steps with descriptions) + notice box
+     851–979px: full how-to
+     721–850px: how-to as a compact three-column card
+     ≤ 720px  : the same three columns, titles only
+   overflow-y:auto remains as a safety valve (scroll, never squash). */
+
+.page {
+  /* vh first as the fallback: old WebViews don't know dvh (see globals.css). */
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  /* Bottom padding = nav height + the page gap (18px), so the gap above the
+     nav equals the group's top gap (18px + auto margin) by construction.
+     Prefer the MEASURED bar height (--nav-actual, set by navBar.tsx — covers
+     device font scaling); the declared estimate is the fallback. */
+  padding: 28px 22px
+    calc(var(--nav-height) + 18px + env(safe-area-inset-bottom));
+  padding-bottom: calc(
+    var(--nav-actual, calc(var(--nav-height) + env(safe-area-inset-bottom))) +
+      18px
+  );
+  overflow-y: auto;
+}
+/* Tablets and wider: keep the content at the largest-phone width instead of
+   letting it stretch to the app column's 480px — the composition stays
+   phone-sized and centered. */
+@media (min-width: 768px) {
+  .page {
+    width: 100%;
+    max-width: 430px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+/* Short screens: recover a little frame space (tail sections shrink first). */
+@media (max-height: 720px) {
+  .page {
+    gap: 14px;
+    /* Same construction with the reduced 14px gap. */
+    padding: 20px 22px
+      calc(var(--nav-height) + 14px + env(safe-area-inset-bottom));
+    padding-bottom: calc(
+      var(
+          --nav-actual,
+          calc(var(--nav-height) + env(safe-area-inset-bottom))
+        ) + 14px
+    );
+  }
+}
+
+/* Top app bar: service wordmark (left) + language selector (right). */
+.appBar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-line);
+}
+.brand {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--color-primary);
+}
+
+.header {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  /* Together with .howto's margin-bottom:auto, centers the whole content
+     group vertically between the app bar and the bottom nav. */
+  margin-top: auto;
+}
+.greeting {
+  font-size: 15px;
+  color: var(--color-muted);
+  margin-bottom: 4px;
+}
+.heading {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.dateChip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.dateChip svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-primary);
+}
+
+/* Primary photo CTA — ABSOLUTE fixed height on every screen. Text that
+   doesn't fit ellipsizes instead of wrapping, so narrow screens can't make
+   the button taller. */
+.photoCard {
+  flex-shrink: 0;
+  height: 116px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 22px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #ff7d97, var(--color-primary));
+  color: var(--color-white);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  overflow: hidden;
+}
+.photoIcon {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.photoIcon svg {
+  width: 32px;
+  height: 32px;
+}
+.photoText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0; /* allows the ellipsis below to work inside flex */
+}
+.photoTitle {
+  font-size: 20px;
+  font-weight: 800;
+}
+.photoBody {
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.95;
+}
+
+/* Secondary manual CTA — ABSOLUTE fixed height, same rule as above. */
+.manualCard {
+  flex-shrink: 0;
+  height: 92px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+  overflow: hidden; /* text wraps inside the fixed height, never spills out */
+}
+.manualIcon {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--color-tint);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.manualIcon svg {
+  width: 24px;
+  height: 24px;
+}
+.manualText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0; /* allows the ellipsis below to work inside flex */
+}
+.manualTitle {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+.manualBody {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+.chevron {
+  width: 22px;
+  height: 22px;
+  color: var(--color-muted);
+}
+
+/* ── Below the buttons: the adaptive tail ─────────────────────────────── */
+
+/* How-to steps — full version on tall screens. */
+.howto {
+  flex-shrink: 0;
+  margin-bottom: auto; /* see .header — centers the group vertically */
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+.howtoTitle {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.step > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.stepNo {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-tint);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+}
+.stepTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin-right: 8px;
+}
+.stepBody {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+/* Filler/notice box — hidden by default; appears only on screens tall
+   enough that the centered group would otherwise leave large empty bands.
+   When visible it becomes the group's last element (takes over the
+   margin-bottom:auto), so the whole group stays vertically centered. */
+/* Sized by construction, not by chance:
+     72px = 17 + [title 18 + 3 + body 17 = 38] + 17  → text block dead-center
+   The strings are written to fit ONE line each on the (≥390px-wide) screens
+   that are tall enough to show this box — no wrapping, no ellipsis. */
+.notice {
+  flex-shrink: 0;
+  display: none;
+  height: 72px;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-tint-light);
+}
+/* 980px is the point where the full layout (~820px measured) + this box +
+   breathing room genuinely fit — below that the box would push the page
+   into scrolling. */
+@media (min-height: 980px) {
+  .howto {
+    margin-bottom: 0;
+  }
+  .notice {
+    display: flex;
+    margin-bottom: auto;
+  }
+}
+.noticeIcon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--color-white);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.noticeIcon svg {
+  width: 20px;
+  height: 20px;
+}
+.noticeTitle {
+  font-weight: 800;
+  font-size: 13.5px;
+  line-height: 18px;
+  margin-bottom: 3px;
+  color: var(--color-ink);
+}
+.noticeText {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--color-muted);
+}
+
+/* Below 850px the FULL how-to list (total page ≈ 820px with real line
+   heights) no longer fits scroll-free, so switch to the compact
+   THREE-COLUMN card — number chip, title and a short description per
+   column. Substantial, but ~half the height of the full list. */
+@media (max-height: 850px) {
+  .howto {
+    padding: 16px 14px;
+  }
+  .howtoTitle {
+    display: none;
+  }
+  .steps {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+  }
+  .step {
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 9px;
+    padding: 2px 10px;
+  }
+  /* Hairline separators between the three columns — quiet structure. */
+  .step + .step {
+    border-left: 1px solid var(--color-line);
+  }
+  .step > div {
+    align-items: center;
+    gap: 4px;
+  }
+  .stepNo {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+  .stepTitle {
+    font-size: 13.5px;
+    margin-right: 0;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+  }
+  .stepBody {
+    font-size: 11px;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    color: var(--color-muted);
+    opacity: 0.85;
+    max-width: 9em; /* tidy two-line wrap instead of ragged full-width lines */
+    text-wrap: balance; /* modern browsers: even line lengths; others ignore */
+    word-break: auto-phrase; /* ja: wrap at natural phrase boundaries (文節);
+                                unsupported browsers simply ignore this */
+  }
+}
+
+/* < 720px: same three columns but descriptions dropped, so everything still
+   fits the very short screens scroll-free. */
+@media (max-height: 720px) {
+  .howto {
+    padding: 12px 14px;
+  }
+  .stepNo {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
+  .stepBody {
+    display: none;
+  }
+}
+

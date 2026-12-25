@@ -1,0 +1,773 @@
+/* ============================================================
+   Search top page (/) — segmented search bar
+   ============================================================ */
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fdf6f7 0%, #f5f5f5 55%);
+}
+
+/* AI mode: the chat fills exactly the area below the header (no body scroll, so
+   the header stays put). The page must drop its 100vh min-height here. */
+.pageAi {
+  min-height: 0;
+}
+.aiArea {
+  width: 100%;
+  animation: aiFadeIn 0.3s ease both;
+}
+@keyframes aiFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ───────── Hero (before the first search) ───────── */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100dvh - 190px);
+  padding: 48px 20px 140px;
+  box-sizing: border-box;
+}
+
+.heroTitle {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #1a1a1a;
+  text-align: center;
+}
+
+.heroAccent {
+  color: #e95c66;
+}
+
+.heroSubtitle {
+  margin: 0 0 40px;
+  font-size: clamp(13px, 1.6vw, 16px);
+  color: #777;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* In AI mode the subtitle sits just above the 45-day note. */
+.heroSubtitle:has(+ .aiNote) {
+  margin-bottom: 10px;
+}
+
+.aiNote {
+  margin: 0 0 6px;
+  font-size: clamp(12px, 1.4vw, 13px);
+  color: #aaa;
+  text-align: center;
+}
+
+.aiToday {
+  margin: 0 0 32px;
+  font-size: clamp(11px, 1.3vw, 12px);
+  color: #bbb;
+  text-align: center;
+}
+
+/* AI initial-state greeting block (centered in the hero). */
+.aiGreeting {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Wrapper that lets <AiSearch> fill the full-screen chat area (active state). */
+.aiStable {
+  width: 100%;
+  height: 100%;
+}
+
+/* ───────── AI mode toggle (left of the search bar) ───────── */
+.barWithToggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.barWrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.aiToggle {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 52px;
+  padding: 0 16px 0 14px;
+  border-radius: 26px;
+  border: 1px solid #f4a8bc;
+  background: #fff;
+  color: #e95c66;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(233, 92, 102, 0.12);
+  transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+.aiToggle:hover {
+  background: #fdf2f4;
+  box-shadow: 0 8px 22px rgba(233, 92, 102, 0.2);
+}
+.aiToggle:hover svg {
+  transform: rotate(180deg);
+}
+.aiToggle svg {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.aiToggleLabel {
+  line-height: 1;
+}
+
+/* Mode-change flip: the new search area rotates down into view. */
+.modeAnim {
+  animation: modeFlip 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: top center;
+  backface-visibility: hidden;
+}
+@keyframes modeFlip {
+  0% {
+    transform: perspective(1100px) rotateX(-82deg);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(1100px) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .aiToggle {
+    height: 48px;
+    padding: 0 12px 0 11px;
+    font-size: 13px;
+  }
+  .barWithToggle {
+    gap: 8px;
+  }
+}
+
+/* ───────── Search bar ───────── */
+.searchArea {
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+}
+
+/* Row that holds the white bar and the detached search button. */
+.barRow {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.searchBar {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid rgba(233, 92, 102, 0.1);
+  border-radius: 18px;
+  padding: 8px;
+  box-shadow: 0 10px 36px rgba(233, 92, 102, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.segment {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 12px 18px;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.segment:hover {
+  background: #fdf2f4;
+}
+
+.segmentActive {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #e95c66;
+}
+
+.segment + .segment::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 22%;
+  bottom: 22%;
+  width: 1px;
+  background: #ececec;
+}
+
+.segmentLabel {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #222;
+}
+
+.segmentValue {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.segmentPlaceholder {
+  color: #b8b8b8;
+  font-weight: 500;
+}
+
+.searchButton {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: stretch;
+  padding: 0 36px;
+  background: #e95c66;
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: none;
+  border-radius: 18px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(233, 92, 102, 0.35);
+  transition: background-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+}
+
+.searchButton:hover {
+  background: #d94c58;
+  box-shadow: 0 8px 20px rgba(233, 92, 102, 0.42);
+}
+
+.searchButton:active {
+  transform: scale(0.97);
+}
+
+/* ───────── Dropdown panel ───────── */
+.panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  right: 0;
+  z-index: 80;
+  background: #fff;
+  border-radius: 18px;
+  padding: 24px;
+  box-sizing: border-box;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.14), 0 4px 12px rgba(0, 0, 0, 0.06);
+  max-height: 72vh;
+  overflow-y: auto;
+  animation: panelFade 0.16s ease-out;
+  /* Breathing room when auto-scrolled into view: a touch at the top, and at the
+     bottom the panel's own 24px padding sits above this margin. The phone
+     override below widens it to clear the floating bottom NavBar. */
+  scroll-margin-top: 16px;
+  scroll-margin-bottom: 24px;
+}
+
+@keyframes panelFade {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.panelTitle {
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #444;
+}
+
+.panelActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.applyButton {
+  padding: 11px 32px;
+  background: #e95c66;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.applyButton:hover {
+  background: #d94c58;
+}
+
+.applyButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.clearButton {
+  padding: 11px 18px;
+  background: transparent;
+  color: #888;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.clearButton:hover {
+  color: #e95c66;
+  background: #fdf2f4;
+}
+
+/* ───────── Calendar (期間) ───────── */
+.calendarWrap {
+  position: relative;
+  display: flex;
+  gap: 36px;
+  justify-content: center;
+  padding: 0 40px;
+}
+
+.calMonth {
+  flex: 1 1 0;
+  max-width: 340px;
+  min-width: 0;
+}
+
+.calHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* small space between 年 and 月 */
+  height: 34px;
+  margin-bottom: 10px;
+}
+
+.calMonthTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: #333;
+}
+
+/* Clickable 年 / 月 labels — look like the title text but tappable. */
+.calYmBtn {
+  font-size: 15px;
+  font-weight: 700;
+  color: #333;
+  background: transparent;
+  border: none;
+  padding: 3px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.calYmBtn:hover {
+  background: #fdf2f4;
+  color: #e95c66;
+}
+
+/* Year / month picker grid (shown when a 年/月 label is tapped). */
+.ymGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 4px;
+}
+
+.ymItem {
+  padding: 12px 6px;
+  background: #fff;
+  border: 1.5px solid #e2e2e2;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ymItem:hover {
+  border-color: #e95c66;
+  color: #e95c66;
+}
+
+.ymItemActive {
+  background: #e95c66;
+  border-color: #e95c66;
+  color: #fff;
+}
+
+.ymItemActive:hover {
+  color: #fff;
+}
+
+.calNav {
+  position: absolute;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 50%;
+  color: #666;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.calNav:hover {
+  border-color: #e95c66;
+  color: #e95c66;
+}
+
+.calNavPrev { left: 0; }
+.calNavNext { right: 0; }
+
+.calGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.calWeekday {
+  padding: 6px 0;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #999;
+}
+
+.calDay {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.calDay:hover {
+  background: #fde4e8;
+}
+
+.calDayEmpty {
+  aspect-ratio: 1 / 1;
+}
+
+.calDayInRange {
+  background: #fceef0;
+  border-radius: 0;
+}
+
+.calDaySelected {
+  background: #e95c66;
+  color: #fff;
+  font-weight: 700;
+}
+
+.calDaySelected:hover {
+  background: #d94c58;
+}
+
+/* Today — a thin brand-pink ring + bold, so it's recognizable at a glance
+   without competing with the selected (filled) state. When today is also the
+   selected day, the same-colour ring blends into the pink fill. */
+.calDayToday {
+  box-shadow: inset 0 0 0 1.6px rgba(233, 92, 102, 0.55);
+  font-weight: 700;
+}
+
+.calHint {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #999;
+}
+
+/* The 場所 panel is sized inline to the 場所 segment (left/width set in JS).
+   A small floor keeps the room input usable if the segment is very narrow. */
+.panelPlace {
+  min-width: 260px;
+}
+
+/* ───────── Place panel (場所) ───────── */
+.placeOption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 6px;
+  border-bottom: 1px solid #f2f2f2;
+}
+
+.placeOption:last-of-type {
+  border-bottom: none;
+}
+
+.placeCheckbox {
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  accent-color: #e95c66;
+  cursor: pointer;
+}
+
+.placeLabel {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.roomInput {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.roomInput:focus {
+  border-color: #e95c66;
+  box-shadow: 0 0 5px rgba(233, 92, 102, 0.3);
+  outline: none;
+}
+
+.roomInput:disabled {
+  background: #fafafa;
+  color: #bbb;
+}
+
+.placeWarn {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: #d33;
+}
+
+/* ───────── Category panel ───────── */
+.categoryGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.categoryChipBtn {
+  padding: 10px 18px;
+  background: #fff;
+  color: #555;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: 1.5px solid #e2e2e2;
+  border-radius: 22px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.categoryChipBtn:hover {
+  border-color: #e95c66;
+  color: #e95c66;
+}
+
+.categoryChipBtnActive {
+  background: #e95c66;
+  border-color: #e95c66;
+  color: #fff;
+}
+
+.categoryChipBtnActive:hover {
+  color: #fff;
+}
+
+/* ───────── Sticky bar + results (after search) ───────── */
+.stickyBar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: rgba(255, 255, 255, 0.96);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid rgba(233, 92, 102, 0.12);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+  padding: 10px 16px;
+}
+
+.stickyInner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.stickyInner .searchBar {
+  border: 1px solid #eee;
+  border-radius: 14px;
+  padding: 5px;
+  box-shadow: none;
+}
+
+.stickyInner .segment {
+  padding: 8px 14px;
+}
+
+.stickyInner .segmentLabel {
+  font-size: 10px;
+}
+
+.stickyInner .segmentValue {
+  font-size: 13.5px;
+}
+
+.stickyInner .barRow {
+  gap: 10px;
+}
+
+.stickyInner .searchButton {
+  min-height: 44px;
+  padding: 0 24px;
+  font-size: 14px;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.resultsArea {
+  padding-bottom: 60px;
+}
+
+.noResults {
+  padding: 60px 20px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: #888;
+}
+
+/* ───────── Responsive ───────── */
+@media (max-width: 679px) {
+  .hero {
+    min-height: calc(100dvh - 250px);
+    padding: 24px 14px 150px;
+  }
+
+  /* Hero: stack the bar and the detached button vertically */
+  .hero .barRow {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero .searchBar {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .hero .segment {
+    padding: 13px 16px;
+  }
+
+  .hero .segment + .segment::before {
+    left: 12px;
+    right: 12px;
+    top: -1px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+
+  .hero .searchButton {
+    min-height: 54px;
+  }
+
+  /* Sticky: keep one row, allow horizontal scroll */
+  .stickyInner .searchBar {
+    overflow-x: auto;
+  }
+
+  .stickyInner .segment {
+    flex: 0 0 auto;
+    min-width: 126px;
+  }
+
+  .stickyInner .searchButton {
+    flex: 0 0 auto;
+  }
+
+  /* Calendar: single month */
+  .calendarWrap {
+    gap: 0;
+    padding: 0 38px;
+  }
+
+  .calMonth {
+    max-width: 100%;
+  }
+
+  .calMonthSecond {
+    display: none;
+  }
+
+  .panel {
+    padding: 18px 14px;
+  }
+}
+
+/* The floating bottom NavBar (≤767px) overlaps the page, so when a panel is
+   scrolled into view leave enough room below it for the pill (~76px from the
+   screen bottom) plus the safe-area inset. */
+@media (max-width: 767px) {
+  .panel {
+    scroll-margin-bottom: calc(96px + env(safe-area-inset-bottom, 0));
+  }
+}

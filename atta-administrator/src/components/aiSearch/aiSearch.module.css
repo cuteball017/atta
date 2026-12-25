@@ -1,0 +1,459 @@
+/* LLM-style chat: fills the area below the header. Top bar stays put, the
+   thread scrolls in the middle, and the input is docked at the bottom. */
+.root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Top bar — back-to-filter pill (left) + end-conversation (right). */
+.topBar {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 14px 16px 8px;
+}
+.topBarRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Initial (pre-search) row inside the page hero: back pill + input, side by
+   side. */
+.barRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+/* "条件検索" pill — identical styling to the home AI toggle. */
+.modeBtn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 52px;
+  padding: 0 16px 0 14px;
+  border-radius: 26px;
+  border: 1px solid #f4a8bc;
+  background: #fff;
+  color: #e95c66;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(233, 92, 102, 0.12);
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+.modeBtn:hover {
+  background: #fdf2f4;
+  box-shadow: 0 8px 22px rgba(233, 92, 102, 0.2);
+}
+.modeBtn:hover svg {
+  transform: rotate(180deg);
+}
+.modeBtn svg {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.modeBtnLabel {
+  line-height: 1;
+}
+
+@media (max-width: 520px) {
+  .modeBtn {
+    height: 48px;
+    padding: 0 12px 0 11px;
+    font-size: 13px;
+  }
+  .barRow {
+    gap: 8px;
+  }
+}
+
+/* Input row — slightly-rounded rectangle matching the filter search bar. */
+.bar {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  /* テキストエリアが縦に伸びても送信ボタンは下端に揃える */
+  align-items: flex-end;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid rgba(233, 92, 102, 0.1);
+  border-radius: 18px;
+  box-shadow: 0 10px 36px rgba(233, 92, 102, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 8px 8px 8px 12px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #333;
+  padding: 9px 4px;
+  /* textarea: 幅はレイアウトで固定。内容が端まで来たら折り返し、高さのみ伸びる。 */
+  font-family: inherit;
+  display: block;
+  resize: none;
+  max-height: 120px;
+  overflow-y: auto;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  /* スクロールは有効のまま、スクロールバーだけ非表示 */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* 旧 Edge/IE */
+}
+.input::-webkit-scrollbar {
+  display: none; /* Chrome / Safari / 新 Edge */
+}
+.input::placeholder {
+  color: #b8b8b8;
+}
+.input:disabled {
+  color: #999;
+}
+
+/* Character counter (max 200) — sits between the input and the send button. */
+.counter {
+  flex-shrink: 0;
+  /* 送信ボタン（44px）の高さに合わせて縦位置を揃える（下端すぎないように） */
+  align-self: flex-end;
+  font-size: 12px;
+  color: #b8b8b8;
+  font-variant-numeric: tabular-nums;
+  padding: 0 6px 14px 2px;
+  white-space: nowrap;
+}
+
+.sendBtn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #e95c66;
+  color: #fff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+.sendBtn:hover:not(:disabled) {
+  background: #d94c58;
+}
+.sendBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Question-limit reached: the whole bar goes translucent and inert-looking. */
+.barDisabled {
+  opacity: 0.5;
+}
+.barDisabled .input {
+  cursor: not-allowed;
+}
+
+/* Limit notice + "start a new session" — shown above the docked input. */
+.limitRow {
+  max-width: 820px;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.limitNote {
+  font-size: 13px;
+  color: #a06a75;
+}
+.newSessionBtn {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 20px;
+  border: none;
+  background: #e95c66;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(233, 92, 102, 0.25);
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+.newSessionBtn:hover {
+  background: #d94c58;
+  box-shadow: 0 8px 22px rgba(233, 92, 102, 0.32);
+}
+
+/* Question counter (n/5) in the top bar. */
+.turnTag {
+  font-size: 12px;
+  font-weight: 600;
+  color: #888;
+  background: #f5f5f5;
+  border-radius: 10px;
+  padding: 3px 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Chat thread — scrollable middle region (LLM style). */
+.thread {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.threadInner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 8px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Input docked at the bottom; messages scroll behind it. */
+.inputDock {
+  flex-shrink: 0;
+  width: 100%;
+  padding: 10px 16px max(16px, env(safe-area-inset-bottom));
+  background: linear-gradient(
+    to top,
+    rgba(253, 246, 247, 0.97) 55%,
+    rgba(253, 246, 247, 0)
+  );
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.inputInner {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+}
+
+.refineTag {
+  font-size: 12px;
+  font-weight: 600;
+  color: #c2547a;
+  background: #fff0f3;
+  border-radius: 10px;
+  padding: 3px 10px;
+}
+
+.endBtn {
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+  background: #ececec;
+  border: 1px solid #c8c8c8;
+  border-radius: 10px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.endBtn:hover {
+  background: #e0e0e0;
+  border-color: #b5b5b5;
+}
+
+.userMsg {
+  align-self: flex-end;
+  max-width: 82%;
+  background: #e95c66;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 16px 16px 4px 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.aiMsg {
+  align-self: flex-start;
+  max-width: 94%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aiText {
+  background: #fff;
+  border: 1px solid #eee;
+  color: #333;
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 4px;
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  background: #fff;
+  border: 1px solid #ececec;
+  border-radius: 12px;
+  padding: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.card:hover {
+  border-color: #f4a8bc;
+  background: #fff7f8;
+}
+
+.cardImg {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #f3f3f3;
+}
+.cardImgEl {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cardInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cardMgmt {
+  font-size: 12px;
+  font-weight: 700;
+  color: #c2547a;
+}
+.cardName {
+  font-size: 14px;
+  font-weight: 700;
+  color: #333;
+  word-break: break-all;
+}
+.cardMeta {
+  font-size: 12px;
+  color: #888;
+  word-break: break-all;
+}
+
+/* 返却完了アイテム: 一覧と同じ緑で、ひと目で分かるように。 */
+.cardReturned {
+  background: #e8f5e9;
+  border-color: #c8e6c9;
+}
+.cardReturned:hover {
+  border-color: #a5d6a7;
+  background: #dcedc8;
+}
+.cardReturned .cardImg {
+  background: #dcedc8;
+}
+.cardReturned .cardMgmt {
+  color: #2e7d32;
+}
+.cardReturned .cardName {
+  color: #2e7d32;
+}
+.cardReturned .cardMeta {
+  color: #558b2f;
+}
+.cardBadge {
+  align-self: flex-start;
+  background: #2e7d32;
+  color: #fff;
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 2px;
+}
+
+/* Thinking indicator */
+.thinking {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #eee;
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 4px;
+}
+.thinkingIcon {
+  font-size: 16px;
+  animation: aiPulse 1.4s ease-in-out infinite;
+}
+.dots {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+.dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e95c66;
+  display: inline-block;
+  animation: aiBounce 1.2s ease-in-out infinite;
+}
+.dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes aiBounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+@keyframes aiPulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}

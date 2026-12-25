@@ -1,0 +1,34 @@
+-- ===========================================================================
+-- lost_items の列（参照用。実行する SQL はない）
+-- ===========================================================================
+--
+--   lost_items (
+--     id            bigint generated ... primary key,
+--
+--     -- 登録時にアプリが書き込む列
+--     name          text,         -- 品名
+--     name_kana     text,         -- 品名の読み（ひらがな、検索用）
+--     brand         text,         -- ブランド
+--     color         text,         -- 色
+--     feature       text,         -- 特徴（現金の場合は金種の内訳）
+--     place         text,         -- 拾得場所
+--     category      text,         -- カテゴリー
+--     remarks       text,         -- 備考
+--     rights_claim  boolean,      -- 拾得者の権利主張（true = 有権、false = 棄権）
+--     img_url       text,         -- 写真のファイル名（写真なしは 'sample_pic'）
+--     add_img_url   text,         -- 追加写真のファイル名（任意）
+--
+--     -- データベースが設定する列
+--     created_at    timestamptz default now(),  -- 登録日時（一括登録では拾得日）
+--     org_id        uuid,         -- 施設（トリガーで設定）
+--     management_no text,         -- 管理番号（トリガーで採番）
+--
+--     -- 管理者アプリだけが書き込む列
+--     trash         boolean,      -- ゴミ箱
+--     applicant     text,         -- 受取人（返却時）
+--     return_at     timestamptz,  -- 返却日時
+--     sig_url       text          -- 署名のファイル名（手渡しの返却時）
+--   )
+--
+-- 登録直後の行は trash / applicant / return_at がすべて NULL で、「保管中」を表す。
+-- スタッフは登録（INSERT）だけを行い、閲覧と更新はその施設の管理者に限る（RLS）。

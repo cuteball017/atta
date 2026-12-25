@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# build output
+.next/
+.open-next/
+.wrangler/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# local settings and secrets
+.env*
+.dev.vars*
+*.pem
+
+# generated documents and database dumps
+*.pdf
+*.dump
+backups/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

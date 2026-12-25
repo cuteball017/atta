@@ -1,0 +1,141 @@
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 24px calc(40px + env(safe-area-inset-bottom));
+}
+
+.topRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.back {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ink);
+}
+.back svg {
+  width: 24px;
+  height: 24px;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  margin-top: 12px;
+}
+
+.shield {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #ff7d97, var(--color-primary));
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-soft);
+}
+.shield svg {
+  width: 44px;
+  height: 44px;
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 800;
+}
+.subtitle {
+  font-size: 14px;
+  color: var(--color-muted);
+  line-height: 1.5;
+  max-width: 280px;
+}
+
+.countdown {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+.countdown svg {
+  width: 16px;
+  height: 16px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.remember input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+}
+
+.submit {
+  width: 100%;
+  padding: 18px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: 17px;
+  font-weight: 800;
+  box-shadow: var(--shadow-soft);
+}
+.submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  color: var(--color-primary-deep);
+  font-size: 14px;
+}
+
+.help {
+  display: flex;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--color-tint-light);
+  width: 100%;
+}
+.helpIcon {
+  color: var(--color-primary);
+  font-size: 20px;
+  line-height: 1;
+}
+.helpBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.helpTitle {
+  font-weight: 800;
+  font-size: 14px;
+}
+.helpText {
+  font-size: 13px;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+.helpLink {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-primary);
+}

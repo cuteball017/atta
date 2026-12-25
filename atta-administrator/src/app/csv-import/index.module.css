@@ -1,0 +1,489 @@
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px 80px;
+  box-sizing: border-box;
+}
+
+.title {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ───────── ファイル選択画面 ───────── */
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 24px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  max-width: 720px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.subtitle {
+  margin: -8px 0 26px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #746c70;
+  line-height: 1.6;
+}
+
+/* ステップ（番号バッジ + 縦のつなぎ線） */
+.stepList {
+  display: flex;
+  flex-direction: column;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  column-gap: 14px;
+  padding-bottom: 26px;
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+.step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 36px;
+  bottom: 2px;
+  width: 2px;
+  border-radius: 2px;
+  background: #f5d0d4;
+}
+
+.stepNo {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e95c66;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(233, 92, 102, 0.3);
+}
+
+.stepContent {
+  min-width: 0;
+  padding-top: 5px;
+}
+
+.stepTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #333;
+  line-height: 1.5;
+}
+
+.stepDesc {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #746c70;
+  line-height: 1.7;
+}
+
+.templateButtons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+/* ファイル選択のドロップゾーン風エリア（label が input を代理） */
+.dropArea {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 26px 16px;
+  border: 2px dashed #f0b9bf;
+  border-radius: 12px;
+  background: #fffbfc;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.dropArea:hover {
+  border-color: #e95c66;
+  background: #fdf2f4;
+}
+
+.dropIcon {
+  color: #e95c66;
+  margin-bottom: 2px;
+}
+
+.dropMain {
+  font-size: 15px;
+  font-weight: 700;
+  color: #d94c58;
+}
+
+.dropSub {
+  font-size: 12px;
+  font-weight: 600;
+  color: #999;
+}
+
+/* input 本体は隠し、label をボタンとして使う */
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.fileErrorBox {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border: 1px solid #f0b9bf;
+  border-radius: 8px;
+  background: #fdf2f4;
+  color: #d33;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.notesBox {
+  margin-top: 26px;
+  padding: 16px 18px;
+  background: #fafafa;
+  border-radius: 10px;
+}
+
+.notesTitle {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #333;
+}
+
+.notes {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #666;
+  line-height: 1.9;
+}
+
+/* ───────── ボタン（ホーム画面のアクセントカラーに合わせる） ───────── */
+
+.primaryButton {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 1px solid #e95c66;
+  border-radius: 5px;
+  background-color: #e95c66;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.primaryButton:hover {
+  background-color: #d94c58;
+  border-color: #d94c58;
+  box-shadow: 0 0 5px rgba(233, 92, 102, 0.45);
+}
+
+.primaryButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.primaryButton:disabled:hover {
+  background-color: #e95c66;
+  border-color: #e95c66;
+}
+
+.secondaryButton {
+  /* <a>（Excel版）と <button>（CSV版）が混在しても、ラベルが要素種別に
+     かかわらず縦横中央に来るよう flex で揃える */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border: 1px solid #e95c66;
+  border-radius: 5px;
+  background-color: #fff;
+  color: #d94c58;
+  font-size: 15px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.3s, box-shadow 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.secondaryButton:hover {
+  background-color: #fdf2f4;
+  border-color: #d94c58;
+}
+
+.secondaryButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.actionsRow {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+/* ───────── プレビュー画面 ───────── */
+
+.previewHead {
+  margin-bottom: 14px;
+}
+
+.fileMeta {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+}
+
+.ignoredNote {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #8a6d3b;
+}
+
+.summaryRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.summaryHint {
+  font-size: 13px;
+  color: #d33;
+}
+
+.chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chipOk {
+  background: #e6f6ec;
+  color: #1b7f3b;
+}
+
+.chipError {
+  background: #fde4e8;
+  color: #d33;
+}
+
+.chipAuto {
+  background: #e8f1fd;
+  color: #1a5fb4;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  /* 縦に長い表でもヘッダー行が見えるように高さを絞ってスクロール */
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+
+.table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fdf2f4;
+  color: #333;
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 2px solid #f5d0d4;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #eee;
+  vertical-align: top;
+}
+
+.rowError {
+  background: #fef5f6;
+}
+
+.cellLineNo {
+  color: #999;
+  font-size: 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cellStatus {
+  min-width: 150px;
+  max-width: 240px;
+}
+
+.errList {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  color: #d33;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.cellInput,
+.cellSelect {
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 13px;
+  background: #fff;
+}
+
+.cellInput:focus,
+.cellSelect:focus {
+  border-color: #e95c66;
+  outline: none;
+  box-shadow: 0 0 4px rgba(233, 92, 102, 0.35);
+}
+
+.inputError {
+  border-color: #e58790;
+  background: #fdf4f5;
+}
+
+.cellSelect {
+  min-width: 150px;
+  cursor: pointer;
+}
+
+.cellHint {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #999;
+  max-width: 160px;
+  overflow-wrap: break-word;
+}
+
+.dateCell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.autoBadge {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #e8f1fd;
+  color: #1a5fb4;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 列ごとの入力幅 */
+.wName {
+  width: 160px;
+}
+.wDate {
+  width: 150px;
+}
+.wPlace {
+  width: 110px;
+}
+.wBrand {
+  width: 110px;
+}
+.wColor {
+  width: 90px;
+}
+.wFeature {
+  width: 160px;
+}
+.wRemarks {
+  width: 220px;
+}
+
+/* ───────── 完了画面 ───────── */
+
+.doneCard {
+  background: #fff;
+  border-radius: 16px;
+  padding: 40px 28px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  max-width: 520px;
+  margin: 60px auto 0;
+  text-align: center;
+}
+
+.doneMark {
+  margin: 0 auto 14px;
+  width: 56px;
+  height: 56px;
+  line-height: 56px;
+  border-radius: 50%;
+  background: #e6f6ec;
+  color: #1b7f3b;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.doneTitle {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.doneNote {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  line-height: 1.7;
+}
+
+@media (max-width: 599px) {
+  .page {
+    padding: 16px 10px 80px;
+  }
+  .card {
+    padding: 22px 16px;
+  }
+}

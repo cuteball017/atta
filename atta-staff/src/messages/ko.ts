@@ -1,0 +1,183 @@
+import type { Messages } from "./ja";
+
+// Korean (ko). Same shape as ja. The app's AI analysis VALUES stay Japanese
+// (server-side); only this UI chrome is translated.
+export const ko: Messages = {
+  app: {
+    name: "ATTA 분실물 등록",
+    tagline: "습득물을 등록·관리하세요",
+  },
+
+  nav: {
+    register: "등록",
+    settings: "설정",
+  },
+
+  common: {
+    back: "뒤로",
+    next: "다음",
+    cancel: "취소",
+    retry: "다시 시도",
+    loading: "불러오는 중…",
+    submitting: "전송 중…",
+    required: "필수",
+    optional: "선택",
+    copy: "복사",
+    copied: "복사했습니다",
+  },
+
+  login: {
+    title: "로그인",
+    subtitle: "직원 계정으로 로그인하세요",
+    emailLabel: "직원 이메일",
+    emailPlaceholder: "example@email.com",
+    passwordLabel: "비밀번호",
+    passwordPlaceholder: "••••••••",
+    rememberDevice: "이 기기를 14일간 기억하기",
+    submit: "로그인",
+    forgotPassword: "비밀번호를 잊으셨나요",
+    issuedByAdmin: "계정은 시설 관리자가 발급합니다",
+    mfaRequiredNote: "로그인 후 2단계 인증이 필요합니다",
+    contactAdmin: "계정 문의 →",
+    errorInvalid: "이메일 또는 비밀번호가 올바르지 않습니다.",
+    errorGeneric: "로그인 처리 중 오류가 발생했습니다.",
+  },
+
+  mfa: {
+    verifyTitle: "2단계 인증",
+    verifySubtitle: "인증 앱에 표시된 6자리 코드를 입력하세요",
+    codeRenews: (sec: string) => `${sec} 후에 코드가 갱신됩니다`,
+    verify: "인증하기",
+    verifying: "인증 중…",
+    rememberDevice: "이 기기를 14일간 기억하기",
+    firstTimeTitle: "인증 앱이 처음이신가요?",
+    firstTimeBody:
+      "Microsoft / Google Authenticator 등 인증 앱을 설치한 뒤 QR을 스캔하면 6자리 코드가 자동으로 생성됩니다.",
+    setupLink: "인증 앱 설정하기 →",
+    verifyHelpTitle: "코드를 확인할 수 없을 때는",
+    verifyHelpBody:
+      "등록된 인증 앱(Microsoft / Google Authenticator 등)에 표시되는 최신 6자리를 입력하세요. 코드는 30초마다 갱신됩니다.",
+    errorInvalidCode: "코드가 올바르지 않습니다. 다시 시도해 주세요.",
+    errorGeneric: "인증에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+
+    enrollTitle: "인증 앱 설정",
+    enrollSubtitle:
+      "인증 앱으로 QR 코드를 스캔하거나 시크릿 키를 등록하세요",
+    enrollOpenApp: "인증 앱에서 열기",
+    enrollSecretLabel: "시크릿 키",
+    enrollScanHint: "QR을 스캔할 수 없으면 위 키를 직접 입력하세요.",
+    enrollConfirmLabel: "앱에 표시된 6자리를 입력해 활성화",
+    enrollActivate: "활성화하기",
+    enrollGenerating: "QR 코드를 생성하고 있습니다…",
+    enrollError: "인증 앱 등록에 실패했습니다. 새로고침해 주세요.",
+  },
+
+  home: {
+    greeting: (name: string) => `안녕하세요, ${name}님`,
+    heading: "분실물을 등록하세요",
+    photoCardTitle: "사진으로 분실물 등록",
+    photoCardBody: "AI가 자동으로 분석·입력",
+    manualCardTitle: "직접 입력으로 등록",
+    manualCardBody: "사진 없이 정보만 입력",
+    howtoTitle: "등록은 이렇게 진행돼요",
+    step1Title: "촬영",
+    step1Body: "분실물을 사진으로 촬영",
+    step2Title: "AI 분석",
+    step2Body: "품목·색상·특징 자동 입력",
+    step3Title: "확인·등록",
+    step3Body: "습득 장소 입력하면 완료",
+    noticeTitle: "발견하면 바로 등록",
+    noticeBody: "보관·반환은 관리실이 담당합니다",
+  },
+
+  camera: {
+    title: "분실물 촬영",
+    capture: "촬영",
+    retake: "다시 찍기",
+    analyze: "AI로 분석",
+    preparing: "준비 중…",
+    permissionError: "카메라를 켤 수 없습니다. 권한을 확인해 주세요.",
+    chooseFromLibrary: "갤러리에서 선택",
+    portraitOnly: "세로 방향으로 사용해 주세요",
+  },
+
+  analysis: {
+    title: "AI 분석 결과",
+    analyzedBadge: "AI가 분석했어요",
+    analyzing: "AI가 이미지를 분석하고 있어요…",
+    summaryTitle: "특징 분석",
+    reanalyze: "다시 분석",
+    continue: "등록 계속",
+    failed: "이미지를 분석하지 못했어요. 직접 입력으로 진행할 수 있어요.",
+  },
+
+  register: {
+    title: "분실물 등록",
+    autoFilledBadge: "AI 분석으로 자동 입력됨",
+    nameLabel: "품목명",
+    namePlaceholder: "예) 무선 이어폰",
+    brandLabel: "브랜드",
+    brandPlaceholder: "예) Sony",
+    colorLabel: "색상",
+    colorPlaceholder: "예) 블랙",
+    featureLabel: "특징",
+    featurePlaceholder: "예) 노이즈 캔슬링, 케이스 포함 등",
+    placeLabel: "장소",
+    placePlaceholder: "예) H동 1F 입구",
+    categoryLabel: "카테고리",
+    categoryPlaceholder: "카테고리 선택",
+    categoryOptions: [
+      "모바일 기기",
+      "주변기기",
+      "시계",
+      "문구",
+      "서적·서류",
+      "의류·양말",
+      "이어폰",
+      "생활용품·잡화",
+      "음식물",
+      "귀중품",
+    ],
+    remarksLabel: "비고",
+    remarksPlaceholder: "예) 흠집 있음, 배터리 70% 등",
+    rightsLabel: "습득자 권리",
+    addImageLabel: "사진 추가",
+    addImageAria: "사진 추가",
+    removeImageAria: "사진 삭제",
+    addImageConfirm: "이 사진 추가",
+    registrantLabel: "등록 직원",
+    statusAutoNote: "「보관중」으로 자동 기록됩니다",
+    statusStored: "보관중",
+    submit: "등록하기",
+    submitting: "등록 중…",
+    errorRequiredCategory: "카테고리를 입력해 주세요.",
+    errorRequiredName: "품목명을 입력해 주세요.",
+    errorGeneric: "등록에 실패했습니다. 다시 시도해 주세요.",
+    requiredModalTitle: "입력하지 않은 필수 항목이 있습니다",
+    requiredModalBody: "다음 항목을 입력한 뒤 등록해 주세요.",
+    requiredModalOk: "입력하기",
+  },
+
+  done: {
+    title: "등록이 완료되었습니다",
+    body: "분실물을 보관중으로 기록했습니다.",
+    registerMore: "계속 등록하기",
+    backHome: "홈으로 돌아가기",
+  },
+
+  settings: {
+    title: "설정",
+    accountSection: "계정",
+    signedInAs: (email: string) => `${email} 로 로그인 중`,
+    mfaAdminNote:
+      "2단계 인증 리셋은 관리자가 합니다. 인증 앱을 변경·분실한 경우 관리자에게 문의하세요.",
+    logout: "로그아웃",
+    loggingOut: "로그아웃 중…",
+    logoutError: "로그아웃에 실패했습니다.",
+  },
+
+  errors: {
+    network: "통신 오류가 발생했습니다. 연결을 확인해 주세요.",
+    unexpected: "예기치 않은 오류가 발생했습니다.",
+  },
+};

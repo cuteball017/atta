@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "atta-staff",
+  "main": ".open-next/worker.js",
+  // Must be >= 2025-04-01 so process.env is populated under nodejs_compat.
+  "compatibility_date": "2025-04-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "atta-staff"
+    }
+  ]
+  // Photos go to Supabase Storage (src/utils/storage.ts), so the app has no R2
+  // binding; only workers/backup-sync writes the nightly copy to R2.
+
+  // Secrets (GEMINI_API_KEY, REMEMBER_DEVICE_SECRET) are NOT stored here. Set
+  // them with `wrangler secret put <NAME>` or in the Cloudflare dashboard.
+  // Public values (NEXT_PUBLIC_*) are inlined at build time from .env.local.
+}

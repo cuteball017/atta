@@ -1,0 +1,46 @@
+/* Full-screen launch splash — brand pink + centered logo, fades out.
+   Desktop only: touch devices (phones/tablets) already get an OS-generated
+   icon splash, so showing this there would double up. We gate on
+   `(pointer: fine)` (mouse → desktop) so mobile is left untouched. */
+.splash {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  background: #f85f73; /* matches the manifest background_color (launch color) */
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+/* Show only on desktop (fine pointer) AND only on the first load of the app
+   session (the inline script in layout.tsx adds `atta-splash-show` once). */
+@media (pointer: fine) {
+  :global(html.atta-splash-show) .splash {
+    display: flex;
+  }
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.logo {
+  width: 132px;
+  height: 132px;
+  border-radius: 28px;
+  animation: splashPop 0.5s ease-out;
+}
+
+@keyframes splashPop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

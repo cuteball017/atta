@@ -1,0 +1,49 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "atta-staff-backup-sync",
+  "main": "index.ts",
+  "compatibility_date": "2025-04-01",
+
+  // Nightly backup: Supabase Storage (the originals) → R2 (private copy and
+  // common entry for administrative work). One-way, diff-only, self-healing —
+  // see index.ts.
+  //
+  // Cron is in UTC. Every 6 minutes during the 16:00 UTC hour = 10 copy runs
+  // between 01:00 and 01:54 JST; each copies at most MAX_COPIES_PER_RUN, so a
+  // nightly window moves up to ~180 files (no-ops once in sync). The final
+  // 16:58 run is VERIFY-only: it compares both sides (names and sizes) and
+  // sends exactly one heartbeat ping per night — success when they match, /fail
+  // otherwise — so a silently broken backup raises an alert the next morning.
+  // An empty list stops the scheduled runs.
+  "triggers": { "crons": ["*/6 16 * * *", "58 16 * * *"] },
+
+  // Not secrets — plain config, versioned here.
+  "vars": {
+    "MODE": "backup",
+    "SUPABASE_PHOTO_BUCKET": "lost-item-pics",
+    "SUPABASE_SIGNATURE_BUCKET": "signatures"
+  },
+
+  "r2_buckets": [
+    { "binding": "LOST_ITEMS_BUCKET", "bucket_name": "lost-item" },
+    { "binding": "SIGNATURE_BUCKET", "bucket_name": "signature" }
+  ]
+
+  // Restore (R2 → Supabase) after a loss. Copies missing files only, 18 per
+  // minute:
+  //   npx wrangler deploy -c workers/backup-sync/wrangler.jsonc --var MODE:restore --triggers "* * * * *"
+  //   npx wrangler tail -c workers/backup-sync/wrangler.jsonc     (wait for remaining=0 on both lines)
+  //   npx wrangler deploy -c workers/backup-sync/wrangler.jsonc   (back to the settings in this file)
+
+  // Secrets — storage-scoped S3 access keys (NOT service_role; Supabase
+  // dashboard: Storage → S3) plus the heartbeat ping URL (healthchecks.io
+  // check; optional — pings are skipped when unset). Set once after deploy:
+  //   npx wrangler secret put SUPABASE_S3_ENDPOINT          -c workers/backup-sync/wrangler.jsonc
+  //   npx wrangler secret put SUPABASE_S3_REGION            -c workers/backup-sync/wrangler.jsonc
+  //   npx wrangler secret put SUPABASE_S3_ACCESS_KEY_ID     -c workers/backup-sync/wrangler.jsonc
+  //   npx wrangler secret put SUPABASE_S3_SECRET_ACCESS_KEY -c workers/backup-sync/wrangler.jsonc
+  //   npx wrangler secret put HEARTBEAT_URL                 -c workers/backup-sync/wrangler.jsonc
+  //   npx wrangler secret put SLACK_WEBHOOK_URL             -c workers/backup-sync/wrangler.jsonc
+  // This worker is deployed separately from the app:
+  //   npx wrangler deploy -c workers/backup-sync/wrangler.jsonc
+}

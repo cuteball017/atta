@@ -1,0 +1,550 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 20px calc(40px + env(safe-area-inset-bottom));
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.back {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ink);
+}
+.back svg {
+  width: 24px;
+  height: 24px;
+}
+.title {
+  font-size: 18px;
+  font-weight: 800;
+}
+.spacer {
+  width: 40px;
+}
+
+/* Captured photo preview (shown from the in-memory capture, not re-fetched). */
+.photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #6b5560;
+}
+.photoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.autoBadge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: var(--shadow-card);
+}
+
+/* AI analysis loading indicator — animated spinner inside the photo badge. */
+.analyzingBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--color-tint);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: ai-spin 0.7s linear infinite;
+}
+@keyframes ai-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.input,
+.textarea,
+.select {
+  width: 100%;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+  font-size: 16px;
+}
+.textarea {
+  line-height: 1.6;
+  resize: vertical;
+}
+.input:focus,
+.textarea:focus,
+.select:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.selectWrap {
+  position: relative;
+}
+.select {
+  appearance: none;
+  font-weight: 700;
+  padding-right: 44px;
+}
+.selectChevron {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+/* 画像の追加 (optional second photo → add_img_url) */
+.addHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.addBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-tint);
+  color: var(--color-primary);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.addPreview {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+.addPreviewImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.delBtn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.registrant {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+.avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-tint);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+.registrantText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.registrantName {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+.registrantNote {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+.statusBadge {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-tint);
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Re-run AI analysis (camera path) — small, under the photo. */
+.reanalyzeBtn {
+  align-self: flex-start;
+  margin-top: -6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--color-tint);
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+.reanalyzeBtn:disabled {
+  opacity: 0.5;
+}
+
+/* 拾得者の権利 (棄権 / 有権) segmented toggle, shown above 備考 */
+.segment {
+  display: flex;
+  gap: 8px;
+}
+.segBtn {
+  flex: 1;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+.segActive {
+  background: var(--color-tint);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* 現金として登録 — explicit cash-mode toggle (card row + iOS-style switch).
+   Auto-enabled by the AI verdict; staff can flip it freely afterwards. */
+.cashToggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+  text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.cashToggleOn {
+  background: var(--color-tint-light);
+  border-color: var(--color-primary);
+}
+.cashToggleText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cashToggleTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.cashToggleOn .cashToggleTitle {
+  color: var(--color-primary-deep);
+}
+.cashToggleNote {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+.switch {
+  flex-shrink: 0;
+  position: relative;
+  width: 46px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background: #e6dce0;
+  transition: background 0.15s ease;
+}
+.cashToggleOn .switch {
+  background: var(--color-primary);
+}
+.knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-white);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease;
+}
+.cashToggleOn .knob {
+  transform: translateX(18px);
+}
+
+/* 貨幣(日本円) の金種カウンター — shown in place of 特徴 for currency. */
+.coinHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.coinTotal {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+.coinList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+.coinRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+.coinDenom {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.stepBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-tint);
+  color: var(--color-primary);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.stepBtn:active {
+  transform: scale(0.92);
+}
+.coinInput {
+  width: 52px;
+  text-align: center;
+  padding: 8px 0;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: var(--color-tint-light);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-ink);
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.coinInput:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+.coinInput::-webkit-outer-spin-button,
+.coinInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.error {
+  color: var(--color-primary-deep);
+  font-size: 14px;
+  text-align: center;
+}
+
+.submit {
+  margin-top: 6px;
+  width: 100%;
+  padding: 18px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: 17px;
+  font-weight: 800;
+  box-shadow: var(--shadow-soft);
+}
+.submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Empty REQUIRED field (名称 / 色 / 場所 / カテゴリー) — soft nudge, not an
+   error: a faint pink tint + primary-toned border and label, shown once the
+   AI result has landed or a submit was blocked. Clears itself as soon as the
+   field gets a value (the class is derived from the value). */
+.fieldNeeded .input,
+.fieldNeeded .textarea,
+.fieldNeeded .select {
+  border-color: rgba(242, 80, 110, 0.55);
+  background: var(--color-tint-light);
+}
+.fieldNeeded .label {
+  color: var(--color-primary-deep);
+}
+.requiredChip {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-tint);
+  color: var(--color-primary-deep);
+  font-size: 11px;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+/* Blocking "required fields missing" modal — same card language as the form
+   (white card, --radius-lg, soft pink shadow, pill primary button). Longhand
+   positioning only (old-WebView safe). */
+.modalBackdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 300;
+  background: rgba(42, 33, 38, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.modal {
+  width: 100%;
+  max-width: 340px;
+  padding: 26px 22px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: modal-in 0.18s ease-out;
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.modalIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-tint);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.modalIcon svg {
+  width: 26px;
+  height: 26px;
+}
+.modalTitle {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+.modalBody {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+.modalList {
+  width: 100%;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0 18px;
+  padding: 0;
+}
+.modalItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-tint-light);
+  color: var(--color-primary-deep);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+}
+.modalDot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+.modalBtn {
+  width: 100%;
+  padding: 16px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: var(--shadow-soft);
+}

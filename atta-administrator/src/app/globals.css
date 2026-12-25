@@ -1,0 +1,226 @@
+html,
+body,
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section {
+  display: block;
+}
+body {
+  line-height: 1;
+  height: 100%;
+  overflow-x: hidden;
+  width: 100%;
+}
+ol,
+ul {
+  list-style: none;
+}
+blockquote,
+q {
+  quotes: none;
+}
+blockquote:before,
+blockquote:after,
+q:before,
+q:after {
+  content: "";
+  content: none;
+}
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+:root {
+  --color-pink: #f85f73;
+  --color-lightGrey: #efefef;
+  --color-white: #fff;
+  --color-grey: #d9d9d9;
+  --color-greyIcon: #343330;
+  --color-greyText: #746c70;
+  --color-black: #000;
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+html {
+  height: 100%;
+}
+
+/* Remove max-width restriction for desktop view */
+@media (min-width: 1024px) {
+  html {
+    max-width: none;
+    margin: 0;
+  }
+
+  body {
+    padding-bottom: 0; /* Remove bottom padding on desktop */
+  }
+}
+
+/* Keep mobile unrestricted */
+@media (max-width: 1023px) {
+  html {
+    max-width: none;
+    margin: 0;
+  }
+
+  body {
+    padding-bottom: 80px; /* Add padding for the bottom navigation bar */
+  }
+}
+
+body {
+  background-color: var(--color-lightGrey);
+  /* Inter handles Latin, Noto Sans JP handles Japanese (CJK characters
+     fall through Inter automatically since Inter has no CJK glyphs).
+     System fonts trail as final fallbacks. */
+  font-family: var(--font-inter), var(--font-noto-jp),
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic",
+    "Meiryo", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Ensure bold weights are explicit so Japanese characters render at the
+   intended weight (some fallback fonts default to a thin 'bold' otherwise). */
+strong, b, th {
+  font-weight: 700;
+}
+
+/* ===== Auto-hiding scrollbars (desktop) =====
+   The scrollbar thumb is transparent (invisible) until you actually scroll —
+   a tiny inline script in layout.tsx toggles `html.scrolling` while scrolling —
+   or hover the scrollbar. The track space is reserved so there's no layout
+   shift. macOS already overlays scrollbars; this gives the same feel on
+   Windows/Chromium and Firefox. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.4);
+}
+html.scrolling::-webkit-scrollbar-thumb,
+html.scrolling ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.28);
+}
+
+/* Firefox (inherited from html) */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+html.scrolling {
+  scrollbar-color: rgba(0, 0, 0, 0.28) transparent;
+}

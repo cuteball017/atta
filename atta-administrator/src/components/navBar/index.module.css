@@ -1,0 +1,146 @@
+.navBar {
+    position: fixed;
+    z-index: 100;
+    background-color: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    backdrop-filter: saturate(180%) blur(12px);
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+  }
+
+  .navList {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .navItem {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .navLink {
+    text-decoration: none;
+    color: #222;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    position: relative;
+  }
+
+  .navText {
+    margin-left: 8px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  /* Active bar indicator + peek handle are mobile-only */
+  .activeBar { display: none; }
+  .peekHandle { display: none; }
+
+  /* Mobile layout (floating bottom pill, swipe-to-peek) */
+  @media (max-width: 767px) {
+    .navBar {
+      /* Floating pill */
+      width: 92%;
+      max-width: 460px;
+      left: 50%;
+      right: auto;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0));
+      border-radius: 26px;
+      background: linear-gradient(
+        to top,
+        rgba(255, 255, 255, 0.98) 0%,
+        rgba(255, 246, 247, 0.98) 100%
+      );
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      border: 1px solid rgba(233, 92, 102, 0.16);
+      box-shadow:
+        0 8px 24px rgba(233, 92, 102, 0.14),
+        0 2px 6px rgba(0, 0, 0, 0.06);
+      padding-bottom: 0;
+      touch-action: pan-x; /* let vertical drags fall to our touch handlers */
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    /* Peek state — pushed far enough down that icons are no longer visible;
+       only the bottom offset (14px) remains as a touch target, leaving the
+       grab handle just barely peeking above the viewport. */
+    .navBarPeek {
+      transform: translate(-50%, 100%);
+    }
+    .navBarFull {
+      transform: translate(-50%, 0);
+    }
+
+    /* Subtle grab handle on the top of the pill — shows users it can swipe. */
+    .peekHandle {
+      display: block;
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 38px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(233, 92, 102, 0.28);
+      pointer-events: none;
+    }
+
+    .navList {
+      justify-content: space-around;
+      padding: 12px 14px 8px;
+      gap: 4px;
+    }
+
+    .navItem {
+      flex: 1;
+      flex-direction: column;
+    }
+
+    .navLink {
+      flex-direction: column;
+      align-items: center;
+      padding: 4px 8px 4px;
+      color: #4a3438;
+      border-radius: 14px;
+      transition: color 0.18s ease, transform 0.12s ease;
+    }
+
+    .navText {
+      margin-left: 0;
+      margin-top: 2px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .activeBar {
+      display: block;
+      width: 16px;
+      height: 3px;
+      margin-top: 3px;
+      border-radius: 2px;
+      background: transparent;
+      transition: background-color 0.18s ease;
+    }
+
+    .navLinkActive { color: #e95c66; }
+    .navLinkActive .activeBar { background: #e95c66; }
+
+    .navLink:active { transform: scale(0.94); }
+  }
+
+  /* Tablet / desktop: the menu lives inside the Header, so the floating
+     NavBar is phone-only. */
+  @media (min-width: 768px) {
+    .navBar {
+      display: none;
+    }
+  }

@@ -17,12 +17,11 @@
 flowchart LR
   staffUser(["スタッフ"]) --> staff["atta-staff<br/>Cloudflare Workers"]
   adminUser(["管理者"]) --> admin["atta-administrator<br/>Vercel"]
-  staff --> gemini["Gemini"]
-  admin --> gemini
   staff --> supabase[("Supabase<br/>PostgreSQL / Auth / Storage")]
   admin --> supabase
-  supabase -->|"毎晩、差分だけ"| backup["backup-sync<br/>Cloudflare Workers"]
-  backup --> r2[("Cloudflare R2")]
+  staff --> gemini["Gemini"]
+  admin --> gemini
+  supabase -->|"毎晩、差分だけ複製"| r2[("Cloudflare R2")]
 ```
 
 ## 主な機能
